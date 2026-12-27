@@ -1,0 +1,3261 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNDKT MNL® — Streetwear &amp; Tailored Utility | BGC</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Slight Cursive Italic), Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@1,700;1,800;1,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SoundCloud Widget API -->
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060608',
+            charcoal: '#0E0F12',
+            ash: '#18191D',
+            pure: '#F5F5F7',
+            silver: '#D4D4D8',
+            steel: '#71717A',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Space Grotesk"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       SNDKT MNL — SLIGHT CURSIVE LIQUID CHROME & OBSIDIAN UI SYSTEM
+       ========================================================================== */
+    :root {
+      --chrome-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='256' viewBox='0 0 512 256'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230b0c10'/%3E%3Cstop offset='18%25' stop-color='%23e6ebf0'/%3E%3Cstop offset='34%25' stop-color='%23ffffff'/%3E%3Cstop offset='50%25' stop-color='%236b7280'/%3E%3Cstop offset='66%25' stop-color='%230b0c10'/%3E%3Cstop offset='82%25' stop-color='%23d8dee6'/%3E%3Cstop offset='100%25' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='256' fill='url(%23g)'/%3E%3Cpath d='M0 165 Q128 35 256 135 T512 110 L512 256 L0 256 Z' fill='%23ffffff' fill-opacity='0.28'/%3E%3Cpath d='M0 80 Q160 210 320 95 T512 175 L512 256 L0 256 Z' fill='%230b0c10' fill-opacity='0.48'/%3E%3C/svg%3E");
+      --chrome-px: 0px;
+      --chrome-py: 0px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #060608;
+      color: #F5F5F7;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Slight Cursive Editorial Display Typography */
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+    }
+
+    /* Layered 3D Beveled Liquid-Chrome Italic Serif Wordmark */
+    .chrome-bevel-stack {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: min(92vw, 940px);
+      padding-inline: clamp(14px, 3vw, 36px);
+      padding-block: clamp(6px, 1.4vw, 18px);
+      user-select: none;
+      -webkit-user-select: none;
+      /* Tight contour-hugging shadow + soft dark halo for bright video legibility */
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.92)) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.72));
+      will-change: transform;
+      overflow: visible;
+    }
+
+    /* Soft, feathered radial/elliptical scrim strictly behind the hero text block */
+    .hero-text-scrim {
+      position: relative;
+      isolation: isolate;
+    }
+    .hero-text-scrim::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(112vw, 1080px);
+      height: clamp(230px, 36vw, 390px);
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      background: radial-gradient(
+        ellipse 56% 52% at 50% 50%,
+        rgba(6, 6, 8, 0.62) 0%,
+        rgba(6, 6, 8, 0.34) 55%,
+        rgba(6, 6, 8, 0) 100%
+      );
+      filter: blur(18px);
+      pointer-events: none;
+      z-index: -1;
+    }
+    /* Continuous Sideways Campaign Marquee (True Seamless Infinite Loop, No Hover Pause/Jump) */
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0%, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+
+    .chrome-footer-stack {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: min(94vw, 1400px);
+      padding-inline: clamp(12px, 2.5vw, 32px);
+      margin: 0 auto;
+      user-select: none;
+      -webkit-user-select: none;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.75));
+      overflow: visible;
+    }
+
+    .chrome-footer-canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    .chrome-bevel-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+
+    .chrome-footer-stack {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      user-select: none;
+      -webkit-user-select: none;
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.92));
+      overflow: hidden;
+    }
+
+    .chrome-footer-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+
+    /* Layer 2: Foreground Liquid-Chrome Clipped Fill + High-Contrast Gradient Fallback */
+    .chrome-bevel-title {
+      font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: #e6ebf0;
+      background-image:
+        linear-gradient(125deg, #ffffff 0%, #d8dee6 18%, #0b0c10 34%, #ffffff 50%, #6b7280 67%, #ffffff 83%, #181a20 100%),
+        var(--chrome-tex);
+      background-blend-mode: screen, normal;
+      background-size: 240% 240%, 220% 220%;
+      background-position: calc(50% + var(--chrome-px)) calc(50% + var(--chrome-py)), center;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1.1px rgba(255, 255, 255, 0.85);
+      animation: mercuryDrift 12s ease-in-out infinite alternate;
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+      will-change: background-position;
+    }
+
+    /* Layer 3: Crisp Specular Rim & Sweep Glint Overlay */
+    .chrome-specular-rim {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 0.9px rgba(255, 255, 255, 0.9);
+      background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, 0.95) 48%, rgba(216, 222, 230, 0.45) 54%, transparent 70%);
+      background-size: 260% 100%;
+      background-position: -120% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    /* Guaranteed SVG Chrome Specular Overlay (Sandboxed-Browser Proof) */
+    .chrome-svg-overlay {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.65;
+    }
+
+    /* Custom Chrome Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #060608; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #2b2d30, #f8fafc, #64686f, #ffffff, #1c1d20);
+      border-radius: 3px;
+    }
+
+    /* Procedural Liquid Mercury / Molten Chrome Typography */
+    .liquid-chrome-text {
+      background-image: var(--chrome-tex);
+      background-size: 220% 220%;
+      background-position: calc(50% + var(--chrome-px)) calc(50% + var(--chrome-py));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 0.45px rgba(255, 255, 255, 0.36);
+      animation: mercuryDrift 14s ease-in-out infinite alternate;
+      filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.25)) drop-shadow(0 8px 22px rgba(0, 0, 0, 0.85));
+      will-change: background-position;
+    }
+
+    @keyframes mercuryDrift {
+      0% { background-position: calc(15% + var(--chrome-px)) calc(20% + var(--chrome-py)); }
+      50% { background-position: calc(85% + var(--chrome-px)) calc(65% + var(--chrome-py)); }
+      100% { background-position: calc(25% + var(--chrome-px)) calc(85% + var(--chrome-py)); }
+    }
+
+    /* Chrome Metallic Surface Button with Liquid Hover-Sweep Sheen */
+    .chrome-surface {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2b2d30 0%, #f8fafc 26%, #9499a1 50%, #ffffff 74%, #2b2d30 100%);
+      background-size: 220% 220%;
+      color: #060608;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 16px rgba(0, 0, 0, 0.45);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .chrome-surface::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.7) 50%, transparent 80%);
+      transform: translateX(-130%);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .chrome-surface:hover {
+      background-position: 100% 100%;
+      box-shadow: inset 0 1px 0 #ffffff, 0 0 24px rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+    .chrome-surface:hover::after {
+      transform: translateX(130%);
+    }
+
+    /* Smoked Glassmorphic Chrome Pill */
+    .chrome-glass-pill {
+      background: rgba(14, 15, 18, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Hairline Chrome Architectural Border */
+    .chrome-border-box {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px rgba(0, 0, 0, 0.5);
+      background: #0E0F12;
+    }
+
+    /* Subtle Film Grain */
+    .film-grain {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+      background-size: 3px 3px;
+      pointer-events: none;
+    }
+
+    /* Media Protection Glaze */
+    .media-protected-wrap {
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .media-glaze {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.008) 0px,
+        rgba(255, 255, 255, 0.008) 2px,
+        transparent 2px,
+        transparent 14px
+      );
+      pointer-events: none;
+    }
+
+    /* Hero Background Video: Slight Blur Only (Clearly Visible Footage) */
+    #heroVideo {
+      filter: blur(1.8px) saturate(1.08) brightness(0.84);
+      transform: scale(1.02);
+      transition: opacity 0.5s ease;
+    }
+
+    /* Hero Ken Burns Full-Color Motion Fallback */
+    @keyframes kenBurnsZoom {
+      0% { transform: scale(1.02) translate(0%, 0%); }
+      50% { transform: scale(1.09) translate(-1.2%, -0.8%); }
+      100% { transform: scale(1.02) translate(0%, 0%); }
+    }
+    .hero-motion-img {
+      animation: kenBurnsZoom 18s ease-in-out infinite;
+      filter: blur(1.8px) saturate(1.08) brightness(0.84);
+      transition: opacity 0.5s ease;
+    }
+
+    /* Continuous Sideways Campaign Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+      will-change: transform;
+    }
+    .marquee-container:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Dashed Campaign Strip Borders */
+    .campaign-strip {
+      border-top: 1px dashed rgba(255, 255, 255, 0.25);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+    }
+
+    /* Marvel-Style Intro Kinetic Animations */
+    @keyframes introPunch {
+      0% { opacity: 0; transform: scale(1.36) skewX(-5deg); filter: blur(4px); }
+      22% { opacity: 1; transform: scale(1.0) skewX(0deg); filter: blur(0); }
+      85% { opacity: 1; transform: scale(1.03); }
+      100% { opacity: 0; transform: scale(0.92); }
+    }
+    @keyframes introSlice {
+      0% { opacity: 0; transform: translateX(-44px) scale(1.06); }
+      25% { opacity: 1; transform: translateX(0) scale(1); }
+      85% { opacity: 1; transform: translateX(6px) scale(1); }
+      100% { opacity: 0; transform: translateX(34px) scale(0.96); }
+    }
+    .intro-kinetic-punch {
+      animation: introPunch 0.19s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .intro-kinetic-slice {
+      animation: introSlice 0.19s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .intro-flash-block {
+      background: #ffffff;
+      color: #060608 !important;
+      padding: 0.08em 0.38em;
+      display: inline-block;
+      box-shadow: 0 0 36px rgba(255, 255, 255, 0.65);
+    }
+
+    /* Synchronized 4.2-Second Specular Glint Across Chrome Logo */
+    @keyframes logoGlintSweep {
+      0% { filter: drop-shadow(0 1px 1px rgba(255,255,255,0.25)) drop-shadow(0 8px 22px rgba(0,0,0,0.85)) brightness(1); }
+      22% { filter: drop-shadow(0 0 22px rgba(255,255,255,0.8)) drop-shadow(0 8px 22px rgba(0,0,0,0.85)) brightness(1.38); }
+      62% { filter: drop-shadow(0 0 32px rgba(255,255,255,0.95)) drop-shadow(0 8px 22px rgba(0,0,0,0.85)) brightness(1.55); }
+      82% { filter: drop-shadow(0 0 18px rgba(255,255,255,0.65)) drop-shadow(0 8px 22px rgba(0,0,0,0.85)) brightness(1.25); }
+      100% { filter: drop-shadow(0 1px 1px rgba(255,255,255,0.25)) drop-shadow(0 8px 22px rgba(0,0,0,0.85)) brightness(1); }
+    }
+    .logo-glint-active {
+      animation: logoGlintSweep 4.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .logo-glint-active .chrome-specular-rim {
+      animation: chromeRimSweep 4.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes chromeRimSweep {
+      0% { background-position: -140% 0; opacity: 0.3; }
+      35% { background-position: 45% 0; opacity: 1; }
+      75% { background-position: 135% 0; opacity: 0.9; }
+      100% { background-position: 220% 0; opacity: 0.45; }
+    }
+
+    /* Product Card Dual View Crossfade */
+    .product-card .mockup-layer {
+      opacity: 0;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .mockup-layer,
+    .product-card.force-mockup .mockup-layer {
+      opacity: 1;
+    }
+    .product-card.force-mockup:hover .mockup-layer {
+      opacity: 0;
+    }
+
+    /* Technical Blueprint Grid for Garment Mockups */
+    .blueprint-grid {
+      background-color: #09090B;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Animated 4-Bar Chrome EQ Visualizer */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      width: 2.5px;
+      height: 14px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 60%, #52525b 100%);
+      transform-origin: bottom;
+      transform: scaleY(0.28);
+      transition: transform 0.25s ease;
+    }
+    .eq-visualizer.is-playing .eq-bar {
+      animation: eqBounce 0.85s ease-in-out infinite;
+    }
+    .eq-visualizer.is-playing .eq-bar:nth-child(1) { animation-delay: 0.0s; animation-duration: 0.72s; }
+    .eq-visualizer.is-playing .eq-bar:nth-child(2) { animation-delay: 0.18s; animation-duration: 0.58s; }
+    .eq-visualizer.is-playing .eq-bar:nth-child(3) { animation-delay: 0.09s; animation-duration: 0.82s; }
+    .eq-visualizer.is-playing .eq-bar:nth-child(4) { animation-delay: 0.26s; animation-duration: 0.65s; }
+
+    /* Sleek Chrome Range Slider for Volume */
+    .chrome-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 3px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.22);
+      outline: none;
+    }
+    .chrome-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-pure selection:bg-white selection:text-black">
+
+  <!-- ========================================================================
+       1. FAST KINETIC MARVEL-STYLE INTRO (~3.8s + SKIP + 4.6s HARD FAIL-SAFE)
+       ======================================================================== -->
+  <div id="cinematic-intro" class="fixed inset-0 z-[9999] bg-[#060608] flex flex-col items-center justify-center overflow-hidden transition-opacity duration-500">
+    <!-- Rapid-Fire Full-Bleed Editorial Flash-Cut Montage (90ms frames) -->
+    <div id="intro-bg-frame" class="absolute inset-0 bg-cover bg-center opacity-45 contrast-125 saturate-110 scale-105 transition-transform duration-100"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#060608] via-[#060608]/55 to-[#060608]/80"></div>
+    <div class="absolute inset-0 film-grain opacity-50"></div>
+
+    <!-- Metallic Chrome Shutter Flash Layer -->
+    <div id="intro-shutter-flash" class="absolute inset-0 z-30 pointer-events-none bg-gradient-to-r from-zinc-200 via-white to-zinc-300 opacity-0 transition-opacity duration-150"></div>
+
+    <!-- Architectural Chrome Viewfinder Corners -->
+    <div class="absolute inset-5 sm:inset-10 pointer-events-none z-10">
+      <div class="absolute top-0 left-0 w-7 h-7 border-t-2 border-l-2 border-white/55"></div>
+      <div class="absolute top-0 right-0 w-7 h-7 border-t-2 border-r-2 border-white/55"></div>
+      <div class="absolute bottom-0 left-0 w-7 h-7 border-b-2 border-l-2 border-white/55"></div>
+      <div class="absolute bottom-0 right-0 w-7 h-7 border-b-2 border-r-2 border-white/55"></div>
+    </div>
+
+    <!-- Top Telemetry & Top-Right Skip Button -->
+    <div class="absolute top-6 sm:top-10 left-8 sm:left-14 right-8 sm:right-14 flex items-center justify-between gap-4 font-mono text-[10px] sm:text-xs tracking-[0.25em] text-zinc-400 uppercase z-20">
+      <div class="flex items-center gap-4">
+        <span>SNDKT MNL // ARCHIVE 01</span>
+        <span id="intro-frame-counter" class="hidden sm:inline text-zinc-500">CUT 01/14</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button id="intro-sound-unlock-btn" type="button" class="font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase px-3.5 sm:px-4 py-2 rounded-full chrome-surface font-semibold cursor-pointer">
+          ♪ TAP FOR SOUND
+        </button>
+        <button id="skip-intro-btn" type="button" class="font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase px-4 sm:px-5 py-2 rounded-full border border-white/40 bg-black/80 backdrop-blur-md text-white hover:bg-white hover:text-black transition-all cursor-pointer">
+          SKIP INTRO [ESC]
+        </button>
+      </div>
+    </div>
+
+    <!-- High-Adrenaline Kinetic Manifesto Centerpiece -->
+    <div class="relative z-10 max-w-5xl px-6 text-center">
+      <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.35em] text-zinc-400 uppercase mb-4">
+        BONIFACIO GLOBAL CITY // MANIFESTO
+      </div>
+      <h1 id="intro-text" class="font-display text-4xl sm:text-6xl md:text-7xl uppercase tracking-wider text-white leading-none min-h-[1.25em]">
+        STYLE
+      </h1>
+    </div>
+
+    <!-- Bottom Progress Telemetry -->
+    <div class="absolute bottom-8 sm:bottom-12 left-8 sm:left-14 right-8 sm:right-14 z-10 flex items-end justify-between gap-4">
+      <div class="w-full max-w-md">
+        <div class="flex justify-between font-mono text-[10px] text-zinc-400 uppercase tracking-widest mb-2">
+          <span>ENGINEERED IN BGC</span>
+          <span id="intro-percent">0%</span>
+        </div>
+        <div class="w-full h-[2px] bg-zinc-800 overflow-hidden rounded-full">
+          <div id="intro-progress-bar" class="h-full w-0 bg-gradient-to-r from-zinc-400 via-white to-zinc-300 transition-all duration-100"></div>
+        </div>
+      </div>
+      <span class="hidden sm:inline font-mono text-[10px] tracking-[0.25em] text-zinc-500 uppercase">14.5508° N, 121.0503° E</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FIXED TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header id="main-navbar" class="fixed top-0 left-0 right-0 z-40 px-5 sm:px-8 py-4 sm:py-5 flex items-center justify-between transition-all duration-300">
+    <!-- Top-Left: Geometric Chrome SNDKT Monogram -->
+    <a id="top-logo-replay-btn" href="#hero" class="flex items-center gap-3 group" aria-label="SNDKT MNL Home and Replay Intro">
+      <svg class="w-8 h-8 sm:w-9 sm:h-9 text-white transition-transform duration-300 group-hover:scale-105" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="logoChrome" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="45%" stop-color="#A1A1AA" />
+            <stop offset="75%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#3F3F46" />
+          </linearGradient>
+        </defs>
+        <path d="M8 10H32L28 16H14L12 19H30L24 30H6L10 24H22L24 21H6L8 10Z" fill="url(#logoChrome)" />
+        <rect x="2" y="2" width="36" height="36" rx="4" stroke="url(#logoChrome)" stroke-width="1.2" stroke-opacity="0.55" />
+      </svg>
+      <div class="hidden sm:flex flex-col leading-none">
+        <span class="font-mono text-[11px] tracking-[0.28em] text-zinc-100 uppercase font-semibold">SNDKT MNL</span>
+        <span class="font-mono text-[9px] tracking-[0.22em] text-zinc-400 uppercase mt-1">BGC // 14.5508° N</span>
+      </div>
+    </a>
+
+    <!-- Top-Right: BAG (count) & + MENU -->
+    <div class="flex items-center gap-3 sm:gap-4">
+      <button id="open-bag-btn" type="button" class="font-mono text-xs tracking-[0.18em] uppercase text-white flex items-center gap-2 px-3.5 py-1.5 rounded-full chrome-glass-pill hover:border-white/60 transition-all cursor-pointer">
+        <span>BAG</span>
+        <span id="nav-bag-count" class="px-1.5 py-0.5 text-[10px] rounded-full chrome-surface font-bold">0</span>
+      </button>
+
+      <button id="open-menu-btn" type="button" class="font-display italic text-base sm:text-lg tracking-[0.12em] uppercase text-white hover:opacity-75 transition-opacity flex items-center gap-1.5 cursor-pointer py-1.5 px-3.5 rounded-full chrome-glass-pill">
+        <span class="font-mono text-sm not-italic leading-none">+</span>
+        <span>MENU</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       FULL-SCREEN CHROME-ACCENTED NAVIGATION OVERLAY
+       ======================================================================== -->
+  <div id="menu-overlay" class="fixed inset-0 z-50 bg-[#050505]/98 backdrop-blur-xl hidden opacity-0 transition-opacity duration-300 flex flex-col justify-between p-6 sm:p-12">
+    <div class="flex items-center justify-between">
+      <span class="font-mono text-xs tracking-[0.3em] text-zinc-400 uppercase">SNDKT MNL // DIRECTORY</span>
+      <button id="close-menu-btn" type="button" class="font-mono text-xs sm:text-sm tracking-[0.2em] uppercase text-white border border-white/25 px-4 py-2 rounded-full hover:bg-white hover:text-black transition-all cursor-pointer">
+        CLOSE [✕]
+      </button>
+    </div>
+
+    <nav class="my-auto flex flex-col gap-3 sm:gap-5 max-w-4xl">
+      <a href="#collection" class="menu-link font-display text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-zinc-200 hover:liquid-chrome-text hover:translate-x-3 transition-all" data-filter="all">
+        <span class="font-mono text-xs text-zinc-500 mr-4 align-middle">01</span>ARCHIVE 01 — ALL PIECES
+      </a>
+      <a href="#collection" class="menu-link font-display text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-zinc-200 hover:liquid-chrome-text hover:translate-x-3 transition-all" data-filter="corporate">
+        <span class="font-mono text-xs text-zinc-500 mr-4 align-middle">02</span>CORPORATE STREETWEAR
+      </a>
+      <a href="#collection" class="menu-link font-display text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-zinc-200 hover:liquid-chrome-text hover:translate-x-3 transition-all" data-filter="casual">
+        <span class="font-mono text-xs text-zinc-500 mr-4 align-middle">03</span>CASUAL STREETWEAR
+      </a>
+      <a href="#lookbook" class="menu-link font-display text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-zinc-200 hover:liquid-chrome-text hover:translate-x-3 transition-all">
+        <span class="font-mono text-xs text-zinc-500 mr-4 align-middle">04</span>EDITORIAL LOOKBOOK
+      </a>
+      <a href="#flagship" class="menu-link font-display text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-zinc-200 hover:liquid-chrome-text hover:translate-x-3 transition-all">
+        <span class="font-mono text-xs text-zinc-500 mr-4 align-middle">05</span>BGC FLAGSHIP
+      </a>
+    </nav>
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-white/15 font-mono text-xs text-zinc-400">
+      <div>BONIFACIO HIGH STREET CENTRAL, BGC, TAGUIG &bull; 14.5508° N, 121.0503° E</div>
+      <button id="menu-replay-intro" type="button" class="text-left sm:text-right uppercase tracking-[0.2em] text-white hover:underline cursor-pointer">
+        ↺ REPLAY INTRO
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. CHROME HERO LANDING PAGE (VISIBLE SLIGHT-BLUR VIDEO + COMPACT TITLE)
+       ======================================================================== -->
+  <section id="hero" class="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-obsidian">
+    <!-- Background Visual Stack -->
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <!-- Layer 1: Smooth Full-Color Ken Burns Editorial Visual Fallback -->
+      <img
+        id="hero-fallback-img"
+        src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85"
+        alt="SNDKT MNL Editorial Campaign"
+        draggable="false"
+        class="absolute inset-0 w-full h-full object-cover object-center hero-motion-img"
+      />
+
+      <!-- Layer 2: Full-Bleed Looping HTML5 Video (Primary: Download.mp4, Slight Blur Only) -->
+      <video
+        id="heroVideo"
+        src="Download.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85"
+        class="relative z-10 w-full h-full object-cover object-center"
+      ></video>
+
+      <!-- Layer 3: Light, Subtle Vertical Vignette (No Heavy Dark Bar — Video Stays Clearly Visible) -->
+      <div class="absolute inset-0 z-20 pointer-events-none" style="background: linear-gradient(to bottom, rgba(6, 6, 8, 0.45) 0%, rgba(6, 6, 8, 0.16) 45%, rgba(6, 6, 8, 0.58) 100%);"></div>
+      <div class="absolute inset-0 z-20 film-grain opacity-25"></div>
+    </div>
+
+    <!-- Top Spacer for Fixed Nav -->
+    <div class="h-20 relative z-30 shrink-0"></div>
+
+      <!-- Perfectly Centered Compact Hero Title Block -->
+      <div class="relative z-30 w-full flex flex-col items-center justify-center text-center px-4 sm:px-8 my-auto py-8 overflow-visible hero-text-scrim">
+      <!-- Subtle Mono Eyebrow -->
+      <div id="hero-scene-badge" class="font-mono text-[11px] tracking-[0.22em] uppercase text-zinc-300/90 mb-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
+        NOW PLAYING: MNL GALLERY // CAMPAIGN REEL
+      </div>
+
+      <!-- Compact Liquid-Mercury Slight-Cursive Wordmark + 4.2s Shooting Star Canvas -->
+      <div id="hero-logo-wrap" class="relative inline-flex items-center justify-center w-full max-w-[min(92vw,940px)] px-2 sm:px-4 cursor-pointer overflow-visible" title="Click to replay 4.2s Shooting Star">
+        <canvas id="logoStarCanvas" class="absolute -inset-x-6 sm:-inset-x-10 -inset-y-6 sm:-inset-y-8 w-[calc(100%+3rem)] sm:w-[calc(100%+5rem)] h-[calc(100%+3rem)] sm:h-[calc(100%+4rem)] pointer-events-none z-30"></canvas>
+
+        <!-- Accessible Semantic H1 for Screen Readers & SEO -->
+        <h1 id="hero-logo-text" class="sr-only">SNDKT MNL</h1>
+
+        <!-- Real WebGL / Canvas Height-Field Beveled Liquid-Chrome Renderer -->
+        <div class="chrome-bevel-stack" aria-hidden="true">
+          <canvas id="heroChromeCanvas" class="chrome-bevel-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Centered Editorial Subtitle -->
+      <p
+        class="font-serif italic text-zinc-100 mt-4 leading-relaxed tracking-wide text-center drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+        style="max-width: 520px; font-size: clamp(0.95rem, 1.3vw, 1.12rem);"
+      >
+        SNDKT MNL is a BGC-born streetwear &amp; tailored utility house engineered for the concrete runway and the boardroom.
+      </p>
+
+      <!-- Centered Signature Tag -->
+      <div class="font-mono italic text-[11px] text-zinc-200/90 mt-3 tracking-[0.22em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+        [BUILT IN BGC &bull; STREET TO BOARDROOM]
+      </div>
+    </div>
+
+    <!-- Bottom Hero: Neatly Aligned Right Video Controls + Continuous Sideways Marquee -->
+    <div class="relative z-30 w-full pb-5 shrink-0">
+      <!-- Compact Video Control Bar Inside Right Edge (Never Clipped) -->
+      <div class="w-full flex flex-wrap items-center justify-end gap-2 px-6 mb-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full chrome-glass-pill">
+          <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+          <button id="hero-video-toggle" type="button" class="font-mono text-[10px] tracking-[0.16em] uppercase text-white hover:text-zinc-300 cursor-pointer">
+            REEL 01 // PAUSE
+          </button>
+          <span class="text-white/25">|</span>
+          <button id="hero-soundtrack-toggle" type="button" class="font-mono text-[10px] tracking-[0.16em] uppercase text-zinc-200 hover:text-white cursor-pointer">
+            ♪ SOUNDTRACK: OFF
+          </button>
+        </div>
+      </div>
+
+      <!-- Continuous Sideways-Moving Campaign Marquee -->
+      <div class="campaign-strip bg-[#060608]/55 backdrop-blur-md py-3 overflow-hidden marquee-container">
+        <div id="campaign-filmstrip" class="marquee-track items-center gap-4 sm:gap-5 px-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Centered Scroll Down Button + 2026© -->
+      <div class="flex flex-col items-center justify-center mt-3.5 gap-1">
+        <a href="#collection" aria-label="Scroll to Archive 01" class="w-8 h-8 rounded-full border border-white/30 bg-black/55 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all">
+          <span class="text-xs leading-none">↓</span>
+        </a>
+        <span class="font-serif italic text-sm text-zinc-300 tracking-widest">2026©</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. FULL-COLOR PRODUCT CATALOG (ARCHIVE 01)
+       ======================================================================== -->
+  <section id="collection" class="relative py-20 sm:py-28 px-4 sm:px-8 lg:px-12 max-w-[1600px] mx-auto">
+    <!-- Swiss-Editorial Section Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/15">
+      <div>
+        <div class="font-mono text-xs tracking-[0.3em] text-zinc-400 uppercase mb-3">
+          BONIFACIO GLOBAL CITY // SEASON 01
+        </div>
+        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight liquid-chrome-text">
+          ARCHIVE 01
+        </h2>
+        <p class="font-serif text-zinc-300 mt-3 max-w-xl text-sm sm:text-base">
+          Heavyweight 480GSM French terry and 310GSM tropical wool blends cut for Metro Manila’s concrete corridors and glass towers. Hover any garment to inspect technical construction, or switch colorways live.
+        </p>
+      </div>
+
+      <!-- Global View Toggle: MODEL VIEW vs PRODUCT MOCKUP -->
+      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+        <span class="font-mono text-[10px] tracking-[0.25em] text-zinc-400 uppercase">INSPECTION MODE:</span>
+        <div class="inline-flex p-1 rounded-full bg-charcoal border border-white/15">
+          <button id="view-model-btn" type="button" class="px-4 py-2 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase transition-all chrome-surface font-semibold cursor-pointer">
+            MODEL VIEW
+          </button>
+          <button id="view-mockup-btn" type="button" class="px-4 py-2 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase transition-all text-zinc-300 hover:text-white cursor-pointer">
+            PRODUCT MOCKUP
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Filter Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 py-8">
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3" id="category-filters">
+        <button data-category="all" type="button" class="filter-btn active px-5 py-2.5 rounded-full font-mono text-xs tracking-[0.15em] uppercase transition-all chrome-surface font-semibold cursor-pointer">
+          ALL (8)
+        </button>
+        <button data-category="casual" type="button" class="filter-btn px-5 py-2.5 rounded-full font-mono text-xs tracking-[0.15em] uppercase transition-all border border-white/20 text-zinc-300 hover:border-white/60 hover:text-white cursor-pointer">
+          CASUAL STREETWEAR (4)
+        </button>
+        <button data-category="corporate" type="button" class="filter-btn px-5 py-2.5 rounded-full font-mono text-xs tracking-[0.15em] uppercase transition-all border border-white/20 text-zinc-300 hover:border-white/60 hover:text-white cursor-pointer">
+          CORPORATE STREETWEAR (4)
+        </button>
+      </div>
+
+      <div class="font-mono text-[11px] text-zinc-400 tracking-widest uppercase">
+        PHP (₱) &bull; FREE BGC SAME-DAY COURIER OVER ₱10,000
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. ASYMMETRIC EDITORIAL LOOKBOOK (FULL COLOR + AI-PROTECTED)
+       ======================================================================== -->
+  <section id="lookbook" class="relative py-16 sm:py-24 border-y border-white/15 bg-[#08080A]">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono text-xs tracking-[0.3em] text-zinc-400 uppercase">LOOKBOOK // 14.5508° N, 121.0503° E</span>
+          <h2 class="font-display text-4xl sm:text-5xl uppercase tracking-tight liquid-chrome-text mt-2">
+            EDITORIAL LOOKBOOK
+          </h2>
+        </div>
+        <div class="font-mono text-[11px] text-zinc-400 uppercase tracking-widest max-w-sm md:text-right">
+          SHOT ON LOCATION AT BONIFACIO HIGH STREET CENTRAL &amp; 5TH AVENUE, BGC
+        </div>
+      </div>
+
+      <!-- Asymmetric Swiss Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Look 01: Large Left Feature (7 cols) -->
+        <div class="lg:col-span-7 media-protected-wrap relative group rounded-2xl overflow-hidden chrome-border-box min-h-[480px] sm:min-h-[600px] flex flex-col justify-end p-8 sm:p-10">
+          <div class="media-glaze"></div>
+          <img
+            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1300&q=85"
+            alt="Look 01 — Monolith Cropped Wool Blazer"
+            draggable="false"
+            class="media-protected-img absolute inset-0 w-full h-full object-cover contrast-105 saturate-110 transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+          <div class="relative z-10">
+            <span class="inline-block font-mono text-[10px] tracking-[0.26em] uppercase px-3 py-1 rounded-full border border-white/30 bg-black/60 backdrop-blur-md mb-3">
+              LOOK 01 // CORPORATE STREETWEAR
+            </span>
+            <h3 class="font-display text-2xl sm:text-4xl uppercase text-white">BOARDROOM ARMOR</h3>
+            <p class="font-serif text-zinc-200 text-sm sm:text-base mt-2 max-w-md">
+              Monolith Cropped Wool Blazer (310GSM Tropical Wool Blend) layered over the Boardroom Boxy Poplin Shirt and BGC Pleated Tech Trousers.
+            </p>
+            <button type="button" onclick="filterAndScroll('corporate')" class="mt-5 chrome-surface px-6 py-2.5 rounded-full font-mono text-xs tracking-[0.18em] uppercase font-semibold cursor-pointer">
+              SHOP CORPORATE →
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Stacked Asymmetric Column (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <!-- Look 02 -->
+          <div class="media-protected-wrap relative group rounded-2xl overflow-hidden chrome-border-box min-h-[280px] flex-1 flex flex-col justify-end p-6 sm:p-8">
+            <div class="media-glaze"></div>
+            <img
+              src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1000&q=85"
+              alt="Look 02 — Heavyweight Utility Cargo"
+              draggable="false"
+              class="media-protected-img absolute inset-0 w-full h-full object-cover contrast-105 saturate-110 transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent"></div>
+            <div class="relative z-10">
+              <span class="font-mono text-[10px] tracking-[0.24em] text-zinc-300 uppercase">LOOK 02 // CONCRETE RUNWAY</span>
+              <h3 class="font-display text-xl sm:text-2xl uppercase text-white mt-1">HEAVYWEIGHT UTILITY</h3>
+              <p class="font-serif text-zinc-300 text-xs sm:text-sm mt-1.5">
+                480GSM Chrome-Zip Hoodie paired with Ripstop Utility Cargo Trousers &amp; YKK Excella chrome pulls.
+              </p>
+            </div>
+          </div>
+
+          <!-- Look 03 -->
+          <div class="media-protected-wrap relative group rounded-2xl overflow-hidden chrome-border-box min-h-[280px] flex-1 flex flex-col justify-end p-6 sm:p-8">
+            <div class="media-glaze"></div>
+            <img
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=85"
+              alt="Look 03 — Liquid-Stitch Bomber Jacket"
+              draggable="false"
+              class="media-protected-img absolute inset-0 w-full h-full object-cover contrast-105 saturate-110 transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent"></div>
+            <div class="relative z-10 flex items-end justify-between gap-4">
+              <div>
+                <span class="font-mono text-[10px] tracking-[0.24em] text-zinc-300 uppercase">LOOK 03 // AFTER-HOURS UNIFORM</span>
+                <h3 class="font-display text-xl sm:text-2xl uppercase text-white mt-1">SHIFT 04 BOMBER</h3>
+              </div>
+              <button type="button" onclick="filterAndScroll('casual')" class="shrink-0 px-4 py-2 rounded-full border border-white/35 bg-black/60 font-mono text-[10px] tracking-[0.18em] uppercase text-white hover:bg-white hover:text-black transition-all cursor-pointer">
+                SHOP CASUAL →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. BGC FLAGSHIP SECTION
+       ======================================================================== -->
+  <section id="flagship" class="relative py-20 sm:py-28 px-4 sm:px-8 lg:px-12 max-w-[1600px] mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Flagship Showroom Image -->
+      <div class="lg:col-span-7 media-protected-wrap relative rounded-2xl overflow-hidden chrome-border-box min-h-[380px] sm:min-h-[460px]">
+        <div class="media-glaze"></div>
+        <img
+          src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=85"
+          alt="SNDKT MNL BGC Flagship Showroom"
+          draggable="false"
+          class="media-protected-img w-full h-full object-cover contrast-105 min-h-[380px] sm:min-h-[460px]"
+        />
+        <div class="absolute inset-0 bg-gradient-to-tr from-black/85 via-black/30 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4 z-10">
+          <div>
+            <div class="font-mono text-[10px] tracking-[0.28em] text-zinc-300 uppercase">14.5508° N, 121.0503° E // TAGUIG</div>
+            <div class="font-display text-2xl sm:text-3xl uppercase text-white mt-1">BONIFACIO HIGH STREET CENTRAL</div>
+          </div>
+          <span class="font-mono text-xs px-3 py-1.5 rounded-full bg-black/75 border border-white/25 text-zinc-200">
+            OPEN DAILY 11AM – 10PM
+          </span>
+        </div>
+      </div>
+
+      <!-- Flagship Details -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <div class="font-mono text-xs tracking-[0.3em] text-zinc-400 uppercase">PHYSICAL ATELIER</div>
+        <h2 class="font-display text-4xl sm:text-5xl uppercase tracking-tight liquid-chrome-text leading-tight">
+          BGC FLAGSHIP
+        </h2>
+        <p class="font-serif text-zinc-300 text-sm sm:text-base leading-relaxed">
+          Brushed stainless fitting suites, bespoke corporate-streetwear alterations, and in-store access to numbered liquid chrome hardware editions.
+        </p>
+
+        <div class="space-y-4 pt-2 font-mono text-xs text-zinc-300 border-t border-white/15">
+          <div class="flex justify-between gap-4 pt-4">
+            <span class="text-zinc-500">ADDRESS</span>
+            <span class="text-right">Bonifacio High Street Central,<br/>BGC, Taguig, Metro Manila</span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-zinc-500">COORDINATES</span>
+            <span class="text-right">14.5508° N, 121.0503° E</span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-zinc-500">HOURS</span>
+            <span class="text-right">11:00 AM – 10:00 PM Daily</span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-zinc-500">CONCIERGE</span>
+            <span class="text-right">+63 (2) 8812-SNDKT &bull; bgc@sndktmnl.ph</span>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button id="open-appointment-btn" type="button" class="w-full sm:w-auto chrome-surface px-8 py-4 rounded-full font-mono text-xs tracking-[0.2em] uppercase font-semibold cursor-pointer">
+            BOOK PRIVATE STYLING APPOINTMENT
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER WITH REPLAY INTRO & GIANT LIQUID CHROME WORDMARK
+       ======================================================================== -->
+  <footer class="border-t border-white/15 bg-[#050505] pt-16 pb-10 px-4 sm:px-8 lg:px-12 overflow-hidden">
+    <div class="max-w-[1600px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+        <!-- Dispatch -->
+        <div class="md:col-span-5">
+          <div class="font-mono text-xs tracking-[0.28em] text-zinc-400 uppercase mb-3">SYNDICATE DISPATCH</div>
+          <p class="font-serif text-zinc-300 text-sm mb-5 max-w-sm">
+            Priority access to numbered BGC capsule drops and private showroom viewings.
+          </p>
+          <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2.5 max-w-md">
+            <input
+              type="email"
+              required
+              placeholder="ENTER YOUR EMAIL"
+              class="flex-1 bg-charcoal border border-white/20 rounded-full px-5 py-3 font-mono text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white"
+            />
+            <button type="submit" class="chrome-surface px-6 py-3 rounded-full font-mono text-xs tracking-[0.18em] uppercase font-semibold cursor-pointer">
+              JOIN
+            </button>
+          </form>
+        </div>
+
+        <!-- Catalog Links -->
+        <div class="md:col-span-2 font-mono text-xs space-y-3">
+          <div class="text-zinc-500 tracking-[0.2em] uppercase mb-4">ARCHIVE</div>
+          <a href="#collection" onclick="filterAndScroll('all')" class="block text-zinc-300 hover:text-white">ALL PIECES (8)</a>
+          <a href="#collection" onclick="filterAndScroll('corporate')" class="block text-zinc-300 hover:text-white">CORPORATE STREET</a>
+          <a href="#collection" onclick="filterAndScroll('casual')" class="block text-zinc-300 hover:text-white">CASUAL STREET</a>
+          <a href="#lookbook" class="block text-zinc-300 hover:text-white">LOOKBOOK</a>
+        </div>
+
+        <!-- House Links -->
+        <div class="md:col-span-2 font-mono text-xs space-y-3">
+          <div class="text-zinc-500 tracking-[0.2em] uppercase mb-4">HOUSE</div>
+          <a href="#flagship" class="block text-zinc-300 hover:text-white">BGC FLAGSHIP</a>
+          <button id="footer-replay-intro" type="button" class="block text-white hover:underline uppercase cursor-pointer">↺ REPLAY INTRO</button>
+          <span class="block text-zinc-500">SAME-DAY BGC COURIER</span>
+        </div>
+
+        <!-- Social & AI-Shield Status -->
+        <div class="md:col-span-3 font-mono text-xs space-y-3 md:text-right">
+          <div class="text-zinc-500 tracking-[0.2em] uppercase mb-4">SOCIAL &amp; SECURITY</div>
+          <div class="text-zinc-300">IG: @SNDKT.MNL</div>
+          <div class="text-zinc-300">TIKTOK: @SNDKTMNL</div>
+          <div class="pt-2">
+            <button id="open-ai-shield-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/25 bg-zinc-900/90 hover:border-white/70 transition-all cursor-pointer">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-[10px] tracking-[0.2em] text-zinc-200 uppercase">AI-SHIELD: ACTIVE</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Giant Liquid Mercury Chrome Footer Wordmark -->
+      <div class="py-10 text-center select-none flex justify-center overflow-visible">
+        <div class="chrome-footer-stack" aria-hidden="true">
+          <canvas id="footerChromeCanvas" class="chrome-footer-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] tracking-[0.22em] text-zinc-500 uppercase">
+        <span>© 2026 SNDKT MNL. ALL RIGHTS RESERVED. NO-AI TRAINING LICENSE.</span>
+        <span>14.5508° N, 121.0503° E &bull; BONIFACIO GLOBAL CITY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       AI-SHIELD TECHNICAL PROTECTION MODAL
+       ======================================================================== -->
+  <div id="ai-shield-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="relative w-full max-w-lg bg-[#0B0B0D] rounded-2xl p-6 sm:p-8 chrome-border-box">
+      <button id="close-ai-shield-btn" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full border border-white/20 text-zinc-300 hover:bg-white hover:text-black font-mono text-xs cursor-pointer">✕</button>
+      <div class="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.28em] text-emerald-400 uppercase mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        PROTECTION PROTOCOL ACTIVE
+      </div>
+      <h3 class="font-display text-2xl uppercase text-white mb-4">SNDKT MNL // AI-SHIELD</h3>
+      <p class="font-serif text-zinc-300 text-sm leading-relaxed mb-5">
+        <!-- Social & BGC -->
+        <div class="md:col-span-3 font-mono text-xs space-y-3 md:text-right">
+          <div class="text-zinc-500 tracking-[0.2em] uppercase mb-4">SOCIAL &amp; BGC</div>
+          <div class="text-zinc-300">IG: @SNDKT.MNL</div>
+          <div class="text-zinc-300">TIKTOK: @SNDKTMNL</div>
+          <div class="text-zinc-400">TAGUIG, METRO MANILA</div>
+        </div>
+      </div>
+
+      <!-- Giant Liquid Mercury Chrome Footer Wordmark -->
+      <div class="py-10 text-center select-none flex justify-center overflow-visible">
+        <div class="chrome-footer-stack" aria-hidden="true">
+          <canvas id="footerChromeCanvas" class="chrome-footer-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] tracking-[0.22em] text-zinc-500 uppercase">
+        <span>© 2026 SNDKT MNL. ALL RIGHTS RESERVED. BUILT IN BGC.</span>
+        <span>14.5508° N, 121.0503° E &bull; BONIFACIO GLOBAL CITY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       QUICK VIEW PRODUCT MODAL (SPECS, COLORWAYS & SIZE GUIDE)
+       ======================================================================== -->
+  <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-lg">
+    <div class="relative w-full max-w-4xl bg-[#0B0B0D] rounded-2xl overflow-hidden chrome-border-box max-h-[92vh] overflow-y-auto">
+      <button id="close-quick-view" type="button" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/75 border border-white/25 text-white hover:bg-white hover:text-black transition-all font-mono text-sm cursor-pointer">
+        ✕
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Left: Visual Switcher -->
+        <div class="relative bg-black min-h-[360px] sm:min-h-[480px] flex flex-col">
+          <div class="relative flex-1 overflow-hidden media-protected-wrap">
+            <div class="media-glaze"></div>
+            <img id="qv-model-img" src="" alt="" draggable="false" class="media-protected-img w-full h-full object-cover contrast-105 saturate-110 transition-opacity duration-300" />
+            <div id="qv-mockup-container" class="absolute inset-0 blueprint-grid flex items-center justify-center p-8 opacity-0 pointer-events-none transition-opacity duration-300 z-10"></div>
+          </div>
+
+          <div class="p-3 bg-[#09090B] border-t border-white/10 flex items-center justify-center gap-2">
+            <button id="qv-tab-model" type="button" class="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider chrome-surface font-semibold cursor-pointer">
+              ON MODEL
+            </button>
+            <button id="qv-tab-mockup" type="button" class="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-zinc-300 hover:text-white border border-white/15 cursor-pointer">
+              PRODUCT MOCKUP
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Product Details -->
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span id="qv-category" class="inline-block font-mono text-[10px] tracking-[0.25em] uppercase px-3 py-1 rounded-full border border-white/20 text-zinc-300 mb-3"></span>
+            <h3 id="qv-title" class="font-display text-2xl sm:text-3xl uppercase tracking-tight text-white"></h3>
+            <div id="qv-price" class="font-mono text-xl text-white font-semibold mt-2"></div>
+
+            <p id="qv-desc" class="font-serif text-zinc-300 text-sm leading-relaxed mt-4"></p>
+
+            <!-- Technical Specs -->
+            <div class="mt-5 pt-4 border-t border-white/10 space-y-2 font-mono text-[11px] text-zinc-400">
+              <div class="flex justify-between gap-2">
+                <span>FABRICATION</span>
+                <span id="qv-fabric" class="text-zinc-200 text-right"></span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span>HARDWARE / CUT</span>
+                <span id="qv-fit" class="text-zinc-200 text-right"></span>
+              </div>
+            </div>
+
+            <!-- Colorway Selector -->
+            <div class="mt-5">
+              <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.25em] text-zinc-400 uppercase mb-2.5">
+                <span>COLORWAY</span>
+                <span id="qv-color-name" class="text-white"></span>
+              </div>
+              <div id="qv-colors" class="flex items-center gap-2.5"></div>
+            </div>
+
+            <!-- Size Selector & Size Guide -->
+            <div class="mt-5">
+              <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.25em] text-zinc-400 uppercase mb-2.5">
+                <span>SELECT SIZE</span>
+                <span class="text-zinc-500">S (38") &bull; M (40") &bull; L (42") &bull; XL (44")</span>
+              </div>
+              <div id="qv-sizes" class="grid grid-cols-4 gap-2"></div>
+            </div>
+          </div>
+
+          <button id="qv-add-btn" type="button" class="mt-7 w-full chrome-surface py-4 rounded-full font-mono text-xs tracking-[0.2em] uppercase font-bold cursor-pointer">
+            ADD TO BAG
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SLIDE-OUT SHOPPING BAG DRAWER
+       ======================================================================== -->
+  <div id="bag-backdrop" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="bag-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[#09090B] border-l border-white/15 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 border-b border-white/15 flex items-center justify-between">
+      <div>
+        <h3 class="font-display text-xl uppercase tracking-wide text-white">YOUR BAG</h3>
+        <span id="bag-subtitle" class="font-mono text-[10px] tracking-[0.22em] text-zinc-400 uppercase">0 ITEMS SELECTED</span>
+      </div>
+      <button id="close-bag-btn" type="button" class="font-mono text-xs px-3.5 py-2 rounded-full border border-white/20 text-zinc-300 hover:bg-white hover:text-black transition-all cursor-pointer">
+        CLOSE [✕]
+      </button>
+    </div>
+
+    <!-- Free BGC Courier Progress (₱10,000+) -->
+    <div class="px-6 py-3.5 bg-charcoal border-b border-white/10">
+      <div id="courier-status-text" class="font-mono text-[10px] tracking-[0.15em] uppercase text-zinc-300 mb-2">
+        ADD ₱10,000 FOR FREE BGC SAME-DAY COURIER
+      </div>
+      <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+        <div id="courier-progress-bar" class="h-full w-0 bg-gradient-to-r from-zinc-400 via-white to-zinc-300 transition-all duration-300"></div>
+      </div>
+    </div>
+
+    <!-- Bag Items -->
+    <div id="bag-items-container" class="flex-1 overflow-y-auto p-6 space-y-5"></div>
+
+    <!-- Drawer Footer -->
+    <div class="p-6 border-t border-white/15 bg-[#050505]">
+      <div class="flex items-center justify-between font-mono text-sm mb-2">
+        <span class="text-zinc-400 uppercase tracking-widest">SUBTOTAL</span>
+        <span id="bag-subtotal" class="text-white font-semibold text-lg">₱0</span>
+      </div>
+      <div class="font-mono text-[10px] text-zinc-500 uppercase tracking-wider mb-5">
+        TAXES &amp; BGC COURIER CALCULATED AT CHECKOUT
+      </div>
+      <button id="checkout-btn" type="button" class="w-full chrome-surface py-4 rounded-full font-mono text-xs tracking-[0.2em] uppercase font-bold cursor-pointer">
+        PROCEED TO CHECKOUT
+      </button>
+      <div id="checkout-confirmation" class="hidden mt-4 p-4 rounded-xl border border-white/25 bg-zinc-900/90 font-mono text-xs text-zinc-200 leading-relaxed"></div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       PERSISTENT OBSIDIAN & CHROME FLOATING SOUNDCLOUD AUDIO DOCK
+       ======================================================================== -->
+  <div id="soundtrack-dock" class="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40 flex flex-col items-start gap-2.5 max-w-[calc(100vw-2rem)]">
+    <!-- Expandable SoundCloud Embed Popover -->
+    <div
+      id="sc-embed-popover"
+      class="w-[320px] sm:w-[360px] max-w-[calc(100vw-2rem)] rounded-2xl overflow-hidden chrome-border-box bg-[#0A0A0D]/95 backdrop-blur-xl transition-all duration-300 origin-bottom-left opacity-0 scale-95 pointer-events-none hidden"
+    >
+      <div class="px-3.5 py-2 border-b border-white/15 flex items-center justify-between bg-black/60">
+        <span class="font-mono text-[10px] tracking-[0.22em] uppercase text-zinc-300">SNDKT MNL // SOUNDCLOUD DECK</span>
+        <button id="sc-popover-close" type="button" class="font-mono text-[10px] text-zinc-400 hover:text-white cursor-pointer">CLOSE [✕]</button>
+      </div>
+      <div class="p-2.5 bg-[#060608]">
+        <iframe
+          id="scPlayerIframe"
+          width="100%"
+          height="166"
+          scrolling="no"
+          frameborder="no"
+          allow="autoplay; encrypted-media"
+          class="rounded-xl"
+          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2266528145&color=%23ff5500&auto_play=true&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"
+        ></iframe>
+        <div class="mt-2 px-1 flex items-center justify-between gap-2 font-mono text-[10px] text-zinc-400 truncate">
+          <div class="truncate">
+            <a href="https://soundcloud.com/djpassycatomasmorato" title="Dj Passycat." target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Dj Passycat.</a>
+            <span class="mx-1 text-zinc-600">&middot;</span>
+            <a href="https://soundcloud.com/djpassycatomasmorato/hev-abi-all-night-long-m4a" title="ALL NIGHT LONG" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors text-zinc-200">ALL NIGHT LONG</a>
+          </div>
+          <span class="text-[9px] text-zinc-500 uppercase shrink-0">SOUNDCLOUD</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Glassmorphic Chrome Audio Pill -->
+    <div class="chrome-glass-pill rounded-full px-3 py-2 flex items-center gap-3 shadow-[0_10px_30px_rgba(0,0,0,0.65)]">
+      <!-- Play / Pause Circular Chrome Button -->
+      <button
+        id="dock-play-btn"
+        type="button"
+        aria-label="Play or pause soundtrack"
+        class="w-8 h-8 rounded-full chrome-surface flex items-center justify-center text-[11px] font-bold shrink-0 cursor-pointer"
+      >
+        ▶
+      </button>
+
+      <!-- Animated 4-Bar Chrome EQ Visualizer -->
+      <div id="dock-eq" class="eq-visualizer flex items-end gap-[2.5px] h-3.5 shrink-0" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+
+      <!-- Track Info -->
+      <div class="min-w-0 pr-1">
+        <div class="font-display italic font-bold text-xs sm:text-sm text-white leading-none truncate tracking-wide">
+          ALL NIGHT LONG
+        </div>
+        <div class="font-mono text-[9px] text-zinc-400 uppercase tracking-[0.14em] mt-1 truncate">
+          Dj Passycat. &bull; SOUNDCLOUD
+        </div>
+      </div>
+
+      <!-- Volume Mute & Slider (Desktop/Tablet) -->
+      <div class="hidden sm:flex items-center gap-1.5 pl-2 border-l border-white/15">
+        <button id="dock-mute-btn" type="button" class="font-mono text-[10px] text-zinc-300 hover:text-white cursor-pointer" title="Mute / Unmute">
+          VOL
+        </button>
+        <input id="dock-volume-slider" type="range" min="0" max="100" value="80" aria-label="Soundtrack volume" class="chrome-range w-14 cursor-pointer" />
+      </div>
+
+      <!-- Expand / Collapse SoundCloud Embed Button -->
+      <button
+        id="dock-embed-toggle"
+        type="button"
+        class="ml-0.5 px-2.5 py-1 rounded-full border border-white/20 bg-black/50 hover:border-white/65 font-mono text-[9px] tracking-[0.14em] uppercase text-zinc-200 hover:text-white transition-all shrink-0 cursor-pointer"
+      >
+        EMBED ▲
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION
+       ======================================================================== -->
+  <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-6 py-3 rounded-full bg-white text-black font-mono text-xs tracking-[0.18em] uppercase font-bold shadow-[0_10px_30px_rgba(255,255,255,0.25)] opacity-0 translate-y-4 pointer-events-none transition-all duration-300 whitespace-nowrap">
+    ADDED TO BAG
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. REAL HEIGHT-FIELD NORMAL-MAPPED 3D CHROME BEVEL RENDERER
+            (WebGL Environment-Mapped Shader + High-DPI Canvas Distance Fallback)
+         ---------------------------------------------------------------------- */
+      const chromeRenderers = [];
+
+      function buildGlyphHeightField(text, includeReg, fontPx, aspectRatio) {
+        const measureCanvas = document.createElement('canvas');
+        const measureCtx = measureCanvas.getContext('2d');
+        const slant = -0.18;
+        const strokeW = Math.max(4, fontPx * 0.075);
+
+        measureCtx.save();
+        measureCtx.transform(1, 0, slant, 1, 0, 0);
+        measureCtx.font = `italic 900 ${fontPx}px "Playfair Display", "Cormorant Garamond", Georgia, serif`;
+        const metrics = measureCtx.measureText(text);
+        measureCtx.restore();
+
+        const regR = includeReg ? Math.max(8, fontPx * 0.11) : 0;
+        const regGap = includeReg ? fontPx * 0.16 : 0;
+        const rawGlyphW = Math.max(
+          fontPx * 2.4,
+          metrics.width + strokeW * 3 + (includeReg ? regR * 2.4 + regGap : 0)
+        );
+        const rawGlyphH = fontPx * 1.38;
+
+        // Generous safe margins so italic overhang, extrusion, bevel blur, and ® never clip
+        const padX = Math.ceil(Math.max(fontPx * 0.42, rawGlyphW * 0.08));
+        const padY = Math.ceil(Math.max(fontPx * 0.34, rawGlyphH * 0.24));
+
+        const w = Math.max(640, Math.round(rawGlyphW + padX * 2));
+        const h = Math.max(170, Math.round(rawGlyphH + padY * 2));
+
+        const maskCanvas = document.createElement('canvas');
+        maskCanvas.width = w;
+        maskCanvas.height = h;
+        const mctx = maskCanvas.getContext('2d');
+
+        // Render heavy italic serif silhouette for distance/bevel field
+        mctx.fillStyle = '#000000';
+        mctx.fillRect(0, 0, w, h);
+        mctx.save();
+        const glyphCenterX = w * 0.5 - (includeReg ? regR * 0.45 : 0);
+        mctx.translate(glyphCenterX, h * 0.54);
+        mctx.transform(1, 0, slant, 1, 0, 0);
+        mctx.textAlign = 'center';
+        mctx.textBaseline = 'middle';
+        mctx.font = `italic 900 ${fontPx}px "Playfair Display", "Cormorant Garamond", Georgia, serif`;
+        mctx.fillStyle = '#ffffff';
+        mctx.strokeStyle = '#ffffff';
+        mctx.lineWidth = strokeW;
+        mctx.lineJoin = 'round';
+        mctx.strokeText(text, 0, 0);
+        mctx.fillText(text, 0, 0);
+
+        if (includeReg) {
+          const regX = (metrics.width * 0.5) + regGap;
+          const regY = -fontPx * 0.32;
+          mctx.beginPath();
+          mctx.arc(regX, regY, regR, 0, Math.PI * 2);
+          mctx.lineWidth = Math.max(2, regR * 0.18);
+          mctx.stroke();
+          mctx.font = `700 ${Math.round(regR * 1.15)}px "Space Grotesk", sans-serif`;
+          mctx.fillText('R', regX, regY + regR * 0.06);
+        }
+        mctx.restore();
+
+        // Compute multi-pass blurred height-field (bulbous serif edges + angled inner bevel facets)
+        const bevelCanvas = document.createElement('canvas');
+        bevelCanvas.width = w;
+        bevelCanvas.height = h;
+        const bctx = bevelCanvas.getContext('2d');
+        bctx.drawImage(maskCanvas, 0, 0);
+
+        const passes = [
+          { blur: Math.max(3, fontPx * 0.045), alpha: 0.72 },
+          { blur: Math.max(9, fontPx * 0.12), alpha: 0.55 },
+          { blur: Math.max(18, fontPx * 0.22), alpha: 0.35 }
+        ];
+        passes.forEach((p) => {
+          bctx.save();
+          bctx.filter = `blur(${p.blur}px)`;
+          bctx.globalAlpha = p.alpha;
+          bctx.globalCompositeOperation = 'lighter';
+          bctx.drawImage(maskCanvas, 0, 0);
+          bctx.restore();
+        });
+
+        // Outer extrusion silhouette (dark obsidian depth)
+        const extrudeCanvas = document.createElement('canvas');
+        extrudeCanvas.width = w;
+        extrudeCanvas.height = h;
+        const ectx = extrudeCanvas.getContext('2d');
+        ectx.save();
+        ectx.filter = `blur(${Math.max(2, fontPx * 0.025)}px)`;
+        ectx.drawImage(maskCanvas, 0, 0);
+        ectx.restore();
+
+        return { w, h, maskCanvas, bevelCanvas, extrudeCanvas, padX, padY, aspect: h / w };
+      }
+
+      function createChromeBevelRenderer(canvas, options) {
+        if (!canvas) return null;
+        const { text, includeReg, isHero } = options;
+
+        const renderer = {
+          canvas,
+          gl: null,
+          program: null,
+          textures: null,
+          fallback2D: null,
+          pointerX: 0.15,
+          pointerY: -0.25,
+          resize() {
+            const parent = canvas.parentElement;
+            const parentWidth = parent ? parent.clientWidth : window.innerWidth * 0.92;
+            const viewportCap = window.innerWidth * (isHero ? 0.92 : 0.94);
+            const cssW = Math.max(260, Math.min(parentWidth, viewportCap, isHero ? 940 : 1400));
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            // Compute exact aspect ratio from measured glyph bounds + padding so nothing clips
+            const probeFontPx = Math.round(cssW * (isHero ? 0.145 : 0.125));
+            const fields = buildGlyphHeightField(text, includeReg, probeFontPx, cssW / Math.max(120, cssW * 0.28));
+            const cssH = Math.max(88, Math.round(cssW * fields.aspect));
+
+            canvas.style.width = cssW + 'px';
+            canvas.style.height = cssH + 'px';
+            canvas.width = Math.round(cssW * dpr);
+            canvas.height = Math.round(cssH * dpr);
+
+            this.uploadFields(fields);
+          },
+          uploadFields(fields) {
+            if (this.gl && this.program) {
+              const gl = this.gl;
+              gl.viewport(0, 0, canvas.width, canvas.height);
+              const uploadTex = (unit, tex, source) => {
+                gl.activeTexture(gl.TEXTURE0 + unit);
+                gl.bindTexture(gl.TEXTURE_2D, tex);
+                gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+              };
+              uploadTex(0, this.textures.mask, fields.maskCanvas);
+              uploadTex(1, this.textures.bevel, fields.bevelCanvas);
+              uploadTex(2, this.textures.extrude, fields.extrudeCanvas);
+            } else {
+              this.fallback2D = fields;
+            }
+          },
+          render(timeSec) {
+            const w = canvas.width;
+            const h = canvas.height;
+            if (!w || !h) return;
+
+            if (this.gl && this.program) {
+              const gl = this.gl;
+              gl.useProgram(this.program);
+              gl.clearColor(0, 0, 0, 0);
+              gl.clear(gl.COLOR_BUFFER_BIT);
+
+              gl.uniform2f(gl.getUniformLocation(this.program, 'u_resolution'), w, h);
+              gl.uniform1f(gl.getUniformLocation(this.program, 'u_time'), timeSec);
+              gl.uniform2f(gl.getUniformLocation(this.program, 'u_lightDir'), this.pointerX, this.pointerY);
+              gl.uniform1i(gl.getUniformLocation(this.program, 'u_mask'), 0);
+              gl.uniform1i(gl.getUniformLocation(this.program, 'u_bevel'), 1);
+              gl.uniform1i(gl.getUniformLocation(this.program, 'u_extrude'), 2);
+              gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            } else if (this.fallback2D) {
+              const ctx = canvas.getContext('2d');
+              const { maskCanvas, bevelCanvas, extrudeCanvas } = this.fallback2D;
+              ctx.clearRect(0, 0, w, h);
+
+              // Extruded dark chrome shadow
+              ctx.save();
+              ctx.globalAlpha = 0.85;
+              ctx.drawImage(extrudeCanvas, w * 0.012, h * 0.055, w, h);
+              ctx.restore();
+
+              // Height-field bevel shading & studio chrome reflections
+              ctx.save();
+              ctx.drawImage(bevelCanvas, 0, 0, w, h);
+              ctx.globalCompositeOperation = 'source-atop';
+              const shift = Math.sin(timeSec * 0.55) * w * 0.25 + this.pointerX * w * 0.22;
+              const grad = ctx.createLinearGradient(shift, 0, w + shift, h);
+              grad.addColorStop(0.0, '#090a0d');
+              grad.addColorStop(0.18, '#e8edf2');
+              grad.addColorStop(0.32, '#ffffff');
+              grad.addColorStop(0.48, '#2b2f38');
+              grad.addColorStop(0.66, '#f4f7fa');
+              grad.addColorStop(0.82, '#0b0c10');
+              grad.addColorStop(1.0, '#ffffff');
+              ctx.fillStyle = grad;
+              ctx.fillRect(0, 0, w, h);
+
+              // Mask to exact serif silhouette + specular rim
+              ctx.globalCompositeOperation = 'destination-in';
+              ctx.drawImage(maskCanvas, 0, 0, w, h);
+              ctx.restore();
+            }
+          }
+        };
+
+        // Attempt WebGL height-field normal-mapped chrome environment shader
+        const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
+        if (gl) {
+          const vsSource = `
+            attribute vec2 a_pos;
+            varying vec2 v_uv;
+            void main() {
+              v_uv = a_pos * 0.5 + 0.5;
+              gl_Position = vec4(a_pos, 0.0, 1.0);
+            }
+          `;
+          const fsSource = `
+            precision highp float;
+            varying vec2 v_uv;
+            uniform sampler2D u_mask;
+            uniform sampler2D u_bevel;
+            uniform sampler2D u_extrude;
+            uniform vec2 u_resolution;
+            uniform float u_time;
+            uniform vec2 u_lightDir;
+
+            vec3 envMap(vec3 r, float flow) {
+              // Dark studio horizon band + sculpted chrome reflections matching heavy italic serif reference
+              float bands = sin(r.y * 10.5 + sin(r.x * 4.5 + flow) * 2.1) * 0.5 + 0.5;
+              float horizon = smoothstep(-0.45, 0.55, r.y);
+              float chrome = pow(bands, 1.4) * 0.78 + horizon * 0.42;
+              vec3 darkPocket = vec3(0.025, 0.03, 0.04);
+              vec3 midSilver = vec3(0.54, 0.58, 0.64);
+              vec3 brightChrome = vec3(0.98, 0.99, 1.0);
+              vec3 col = mix(darkPocket, midSilver, smoothstep(0.2, 0.64, chrome));
+              col = mix(col, brightChrome, smoothstep(0.68, 0.95, chrome));
+              float spec = pow(max(dot(normalize(r), normalize(vec3(u_lightDir, 0.76))), 0.0), 32.0);
+              return col + vec3(spec * 0.8);
+            }
+
+            void main() {
+              vec2 texel = 1.0 / u_resolution;
+              float mask = texture2D(u_mask, v_uv).r;
+
+              // Clamped extruded 3D depth offset (obsidian/graphite bevel)
+              vec2 extUv = clamp(v_uv + vec2(-0.009, 0.032), vec2(0.0), vec2(1.0));
+              float extMask = texture2D(u_extrude, extUv).r;
+
+              float hC = texture2D(u_bevel, v_uv).r;
+              float hL = texture2D(u_bevel, clamp(v_uv - vec2(texel.x * 3.0, 0.0), vec2(0.0), vec2(1.0))).r;
+              float hR = texture2D(u_bevel, clamp(v_uv + vec2(texel.x * 3.0, 0.0), vec2(0.0), vec2(1.0))).r;
+              float hD = texture2D(u_bevel, clamp(v_uv - vec2(0.0, texel.y * 3.0), vec2(0.0), vec2(1.0))).r;
+              float hU = texture2D(u_bevel, clamp(v_uv + vec2(0.0, texel.y * 3.0), vec2(0.0), vec2(1.0))).r;
+
+              // Angled inner bevel facet normals
+              vec3 n = normalize(vec3((hL - hR) * 6.8, (hD - hU) * 6.8, 0.36));
+              vec3 viewDir = vec3(0.0, 0.0, 1.0);
+              vec3 refl = reflect(-viewDir, n);
+
+              float sweep = sin(u_time * 0.45) * 0.65 + v_uv.x * 1.4;
+              vec3 chromeCol = envMap(refl, sweep);
+
+              // Crisp bevel edge rim highlight
+              float edgeRim = smoothstep(0.08, 0.42, hC) * (1.0 - smoothstep(0.55, 0.92, hC));
+              chromeCol += vec3(0.96) * edgeRim * 0.45;
+
+              // Dark obsidian extrusion behind main glyph (zero rectangular box)
+              vec3 extrudeCol = vec3(0.055, 0.06, 0.075) * (0.55 + 0.45 * extMask);
+              float extrudeAlpha = clamp(extMask * (1.0 - mask) * 0.82, 0.0, 0.82);
+
+              vec3 finalCol = mix(extrudeCol, chromeCol, mask);
+              float finalAlpha = max(extrudeAlpha, mask);
+              gl_FragColor = vec4(finalCol * finalAlpha, finalAlpha);
+            }
+          `;
+
+          const compile = (type, src) => {
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+          };
+
+          const vs = compile(gl.VERTEX_SHADER, vsSource);
+          const fs = compile(gl.FRAGMENT_SHADER, fsSource);
+          if (vs && fs) {
+            const prog = gl.createProgram();
+            gl.attachShader(prog, vs);
+            gl.attachShader(prog, fs);
+            gl.linkProgram(prog);
+            if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+              const buf = gl.createBuffer();
+              gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+              gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+              const loc = gl.getAttribLocation(prog, 'a_pos');
+              gl.enableVertexAttribArray(loc);
+              gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+              const makeTex = () => {
+                const t = gl.createTexture();
+                gl.bindTexture(gl.TEXTURE_2D, t);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+                gl.texParameteri(gl.TEXTURE_2D, gl.MAG_FILTER, gl.LINEAR);
+                return t;
+              };
+
+              gl.enable(gl.BLEND);
+              gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+              renderer.gl = gl;
+              renderer.program = prog;
+              renderer.textures = { mask: makeTex(), bevel: makeTex(), extrude: makeTex() };
+            }
+          }
+        }
+
+        renderer.resize();
+        chromeRenderers.push(renderer);
+        return renderer;
+      }
+
+      function initChromeBevelRenderers() {
+        const heroCanvas = document.getElementById('heroChromeCanvas');
+        const footerCanvas = document.getElementById('footerChromeCanvas');
+
+        createChromeBevelRenderer(heroCanvas, { text: 'SNDKT MNL', includeReg: true, isHero: true });
+        createChromeBevelRenderer(footerCanvas, { text: 'SNDKT MNL', includeReg: false, isHero: false });
+
+        const onResize = () => chromeRenderers.forEach((r) => r.resize());
+        window.addEventListener('resize', onResize, { passive: true });
+
+        window.addEventListener('mousemove', (e) => {
+          const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+          const ny = -((e.clientY / Math.max(1, window.innerHeight)) * 2 - 1);
+          chromeRenderers.forEach((r) => {
+            r.pointerX = nx * 0.85;
+            r.pointerY = ny * 0.65;
+          });
+        }, { passive: true });
+
+        const loop = (now) => {
+          const t = now * 0.001;
+          chromeRenderers.forEach((r) => r.render(t));
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+      }
+
+      /* ----------------------------------------------------------------------
+         1. PROCEDURAL LIQUID MERCURY / MOLTEN CHROME TEXTURE GENERATOR
+         ---------------------------------------------------------------------- */
+      function generateLiquidChromeTexture() {
+        try {
+          const canvas = document.createElement('canvas');
+          const w = 512;
+          const h = 256;
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          const imgData = ctx.createImageData(w, h);
+          const data = imgData.data;
+
+          for (let y = 0; y < h; y++) {
+            const ny = (y / h) * Math.PI * 2;
+            for (let x = 0; x < w; x++) {
+              const nx = (x / w) * Math.PI * 2;
+              const warpX = nx + 0.85 * Math.sin(ny * 2.0 + 0.6 * Math.cos(nx * 1.5));
+              const warpY = ny + 0.85 * Math.cos(nx * 2.0 - 0.6 * Math.sin(ny * 1.5));
+
+              const wave =
+                Math.sin(warpX * 2.2 + warpY * 1.3) * 0.45 +
+                Math.cos(warpX * 1.4 - warpY * 2.6 + Math.sin(warpX + warpY)) * 0.35 +
+                Math.sin((warpX - warpY) * 3.1) * 0.2;
+
+              let v = Math.max(0, Math.min(1, (wave + 1.0) * 0.5));
+              let lum;
+              if (v < 0.22) {
+                lum = Math.pow(v / 0.22, 2.2) * 28;
+              } else if (v < 0.46) {
+                lum = 28 + ((v - 0.22) / 0.24) * 212;
+              } else if (v < 0.58) {
+                lum = 240 + ((v - 0.46) / 0.12) * 15;
+              } else if (v < 0.74) {
+                lum = 255 - ((v - 0.58) / 0.16) * 215;
+              } else if (v < 0.88) {
+                lum = 40 + ((v - 0.74) / 0.14) * 185;
+              } else {
+                lum = 225 + ((v - 0.88) / 0.12) * 30;
+              }
+
+              const c = Math.max(0, Math.min(255, Math.round(lum)));
+              const idx = (y * w + x) * 4;
+              data[idx] = Math.max(0, c - 2);
+              data[idx + 1] = c;
+              data[idx + 2] = Math.min(255, c + 5);
+              data[idx + 3] = 255;
+            }
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+          const canvasUrl = canvas.toDataURL('image/png');
+          const svgFallback = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='256' viewBox='0 0 512 256'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230b0c10'/%3E%3Cstop offset='25%25' stop-color='%23ffffff'/%3E%3Cstop offset='55%25' stop-color='%236b7280'/%3E%3Cstop offset='82%25' stop-color='%23e6ebf0'/%3E%3Cstop offset='100%25' stop-color='%230b0c10'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='256' fill='url(%23g)'/%3E%3C/svg%3E\")";
+          document.documentElement.style.setProperty('--chrome-tex', `url("${canvasUrl}"), ${svgFallback}`);
+        } catch (err) {
+          // Fallback SVG/gradient in :root remains active
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        const px = ((e.clientX / window.innerWidth) - 0.5) * 44;
+        const py = ((e.clientY / window.innerHeight) - 0.5) * 28;
+        document.documentElement.style.setProperty('--chrome-px', `${px.toFixed(1)}px`);
+        document.documentElement.style.setProperty('--chrome-py', `${py.toFixed(1)}px`);
+      }, { passive: true });
+
+      /* ----------------------------------------------------------------------
+         2. MEDIA GUARD MODULE (RIGHT-CLICK & DRAG PROTECTION)
+         ---------------------------------------------------------------------- */
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('.media-protected-wrap') || e.target.classList.contains('media-protected-img')) {
+          e.preventDefault();
+          showToast('SNDKT MNL // MEDIA PROTECTED');
+        }
+      });
+
+      document.addEventListener('dragstart', (e) => {
+        if (e.target.tagName === 'IMG') {
+          e.preventDefault();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         3. DATA DEFINITIONS
+         ---------------------------------------------------------------------- */
+      const INTRO_BEATS = [
+        { text: 'STYLE', style: 'punch', chrome: false },
+        { text: "ISN'T WORN.", style: 'flash', chrome: false },
+        { text: 'IT IS', style: 'slice', chrome: false },
+        { text: 'ENGINEERED.', style: 'punch', chrome: true },
+        { text: 'FROM BGC', style: 'slice', chrome: false },
+        { text: 'CONCRETE', style: 'flash', chrome: false },
+        { text: 'TO THE', style: 'slice', chrome: false },
+        { text: 'BOARDROOM.', style: 'punch', chrome: true },
+        { text: 'TAILORED ARMOR.', style: 'punch', chrome: false },
+        { text: 'STREET SOUL.', style: 'flash', chrome: false },
+        { text: 'LIQUID CHROME', style: 'slice', chrome: true },
+        { text: 'PRECISION.', style: 'punch', chrome: false },
+        { text: 'THIS IS', style: 'slice', chrome: false },
+        { text: 'SNDKT MNL.', style: 'punch', chrome: true }
+      ];
+
+      const INTRO_MONTAGE_FRAMES = [
+        'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1400&q=80'
+      ];
+
+      const CAMPAIGN_SCENES = [
+        {
+          id: 0,
+          title: 'MNL GALLERY',
+          subtitle: 'CAMPAIGN REEL',
+          video: 'Download.mp4',
+          fallbackVideo: 'https://assets.mixkit.co/videos/preview/mixkit-woman-modeling-a-black-outfit-in-a-studio-39879-large.mp4',
+          image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85',
+          thumb: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=300&q=75'
+        },
+        {
+          id: 1,
+          title: 'CORP-TECH 01',
+          subtitle: 'BOARDROOM ARMOR',
+          video: 'https://assets.mixkit.co/videos/preview/mixkit-businessman-walking-through-a-modern-building-42592-large.mp4',
+          image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1800&q=85',
+          thumb: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=300&q=75'
+        },
+        {
+          id: 2,
+          title: 'BGC NIGHTS',
+          subtitle: 'CONCRETE RUNWAY',
+          video: 'https://assets.mixkit.co/videos/preview/mixkit-young-man-walking-in-a-city-at-night-42653-large.mp4',
+          image: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1800&q=85',
+          thumb: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=300&q=75'
+        },
+        {
+          id: 3,
+          title: 'LIQUID CHROME',
+          subtitle: 'HEAVYWEIGHT CAPSULE',
+          video: 'https://assets.mixkit.co/videos/preview/mixkit-fashion-model-posing-in-neon-light-39877-large.mp4',
+          image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1800&q=85',
+          thumb: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=300&q=75'
+        },
+        {
+          id: 4,
+          title: 'TAILORED UTILITY',
+          subtitle: 'EXECUTIVE STREET',
+          video: 'https://assets.mixkit.co/videos/preview/mixkit-stylish-woman-walking-down-the-street-39875-large.mp4',
+          image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&q=85',
+          thumb: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=300&q=75'
+        }
+      ];
+
+      function createGarmentMockupSVG(type, code, specLabel, colorHex, shadeHex) {
+        const uid = code.replace(/[^a-zA-Z0-9]/g, '') + '-' + Math.floor(Math.random() * 100000);
+        const shapes = {
+          blazer: `
+            <path d="M72 34 L128 34 L162 56 L176 168 L148 174 L142 96 L142 204 L58 204 L58 96 L52 174 L24 168 L38 56 Z" fill="url(#fab-${uid})" stroke="url(#chr-${uid})" stroke-width="1.8"/>
+            <path d="M72 34 L100 104 L128 34" fill="rgba(0,0,0,0.28)" stroke="url(#chr-${uid})" stroke-width="1.8"/>
+            <path d="M100 104 L100 204" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle cx="90" cy="134" r="3.6" fill="url(#chr-${uid})"/>
+            <circle cx="110" cy="134" r="3.6" fill="url(#chr-${uid})"/>
+            <circle cx="90" cy="156" r="3.6" fill="url(#chr-${uid})"/>
+            <circle cx="110" cy="156" r="3.6" fill="url(#chr-${uid})"/>
+            <rect x="66" y="168" width="24" height="3.2" rx="1" fill="url(#chr-${uid})"/>
+            <rect x="110" y="168" width="24" height="3.2" rx="1" fill="url(#chr-${uid})"/>
+          `,
+          trouser: `
+            <path d="M62 32 L138 32 L148 210 L108 210 L100 102 L92 210 L52 210 Z" fill="url(#fab-${uid})" stroke="url(#chr-${uid})" stroke-width="1.8"/>
+            <line x1="62" y1="46" x2="138" y2="46" stroke="url(#chr-${uid})" stroke-width="1.5"/>
+            <line x1="80" y1="46" x2="74" y2="206" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+            <line x1="120" y1="46" x2="126" y2="206" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+            <path d="M128 46 L128 58 A5 5 0 0 0 138 58 L138 46" fill="none" stroke="url(#chr-${uid})" stroke-width="2"/>
+          `,
+          trench: `
+            <path d="M70 28 L130 28 L166 52 L180 162 L152 168 L144 92 L150 214 L50 214 L56 92 L48 168 L20 162 L34 52 Z" fill="url(#fab-${uid})" stroke="url(#chr-${uid})" stroke-width="1.8"/>
+            <path d="M70 28 L100 92 L130 28" fill="rgba(0,0,0,0.25)" stroke="url(#chr-${uid})" stroke-width="1.8"/>
+            <line x1="100" y1="92" x2="100" y2="214" stroke="url(#chr-${uid})" stroke-width="2"/>
+            <rect x="53" y="118" width="94" height="9" rx="2" fill="rgba(0,0,0,0.35)" stroke="url(#chr-${uid})" stroke-width="1.4"/>
+            <rect x="94" y="116" width="12" height="13" rx="1" fill="url(#chr-${uid})"/>
+          `,
+          overshirt: `
+            <path d="M74 36 L126 36 L160 56 L172 166 L146 170 L140 94 L140 198 L60 198 L60 94 L54 170 L28 166 L40 56 Z" fill="url(#fab-${uid})" stroke="url(#chr-${uid})" stroke-width="1.8"/>
+            <path d="M74 36 L100 54 L126 36" fill="rgba(0,0,0,0.25)" stroke="url(#chr-${uid})" stroke-width="1.6"/>
+            <line x1="100" y1="54" x2="100" y2="198" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+            <rect x="68" y="84" width="22" height="26" rx="2" fill="rgba(0,0,0,0.22)" stroke="url(#chr-${uid})" stroke-width="1.2"/>
+            <rect x="110" y="84" width="22" height="26" rx="2" fill="rgba(0,0,0,0.22)" stroke="url(#chr-${uid})" stroke-width="1.2"/>
+          `,
+          tee: `
+            <path d="M72 42 Q100 56 128 42 L168 62 L156 106 L140 98 L140 196 L60 196 L60 98 L44 106 L32 62 Z" fill="url(#fab-${uid})" stroke="url(#chr-${uid})" stroke-width="1.8"/>
+            <path d="M76 44 Q100 62 124 44" fill="none" stroke="url(#chr-${uid})" stroke-width="1.5"/>
+            <text x="100" y="122" text-anchor="middle" fill="url(#chr-${uid})" font-family="Cormorant Garamond, serif" font-style="italic" font-weight="700" font-size="18" letter-spacing="2">SNDKT</text>
+            <text x="100" y="138" text-anchor="middle" fill="rgba(255,255,255,0.72)" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="3">BGC // 320GSM</text>
+          `,
+          cargo: `
+            <path d="M60 32 L140 32 L152 210 L110 210 L100 104 L90 210 L48 210 Z" fill="url(#fab-${uid})" stroke="url(#chr-${uid})" stroke-width="1.8"/>
+            <rect x="48" y="96" width="24" height="36" rx="2" fill="rgba(0,0,0,0.26)" stroke="url(#chr-${uid})" stroke-width="1.4"/>
+            <rect x="128" y="96" width="24" height="36" rx="2" fill="rgba(0,0,0,0.26)" stroke="url(#chr-${uid})" stroke-width="1.4"/>
+            <circle cx="60" cy="104" r="2.4" fill="url(#chr-${uid})"/>
+            <circle cx="140" cy="104" r="2.4" fill="url(#chr-${uid})"/>
+            <path d="M56 154 L88 154 M112 154 L144 154" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="4 2"/>
+          `,
+          hoodie: `
+            <path d="M72 52 Q100 22 128 52 L164 68 L174 170 L146 174 L140 100 L140 198 L60 198 L60 100 L54 174 L26 170 L36 68 Z" fill="url(#fab-${uid})" stroke="url(#chr-${uid})" stroke-width="1.8"/>
+            <path d="M78 52 Q100 72 122 52" fill="rgba(0,0,0,0.22)" stroke="url(#chr-${uid})" stroke-width="1.6"/>
+            <line x1="100" y1="62" x2="100" y2="198" stroke="url(#chr-${uid})" stroke-width="2"/>
+            <circle cx="92" cy="68" r="2.6" fill="url(#chr-${uid})"/>
+            <circle cx="108" cy="68" r="2.6" fill="url(#chr-${uid})"/>
+          `,
+          jacket: `
+            <path d="M74 40 L126 40 L166 62 L176 164 L146 168 L140 96 L140 184 L60 184 L60 96 L54 168 L24 164 L34 62 Z" fill="url(#fab-${uid})" stroke="url(#chr-${uid})" stroke-width="1.8"/>
+            <line x1="100" y1="44" x2="100" y2="184" stroke="url(#chr-${uid})" stroke-width="2.2"/>
+            <rect x="60" y="174" width="80" height="10" fill="rgba(0,0,0,0.35)" stroke="url(#chr-${uid})" stroke-width="1"/>
+            <rect x="148" y="88" width="14" height="24" rx="2" fill="rgba(0,0,0,0.28)" stroke="url(#chr-${uid})" stroke-width="1.3"/>
+          `
+        };
+
+        return `
+          <svg viewBox="0 0 200 245" class="w-full h-full max-w-[260px] max-h-[300px] drop-shadow-[0_14px_30px_rgba(0,0,0,0.65)]" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="fab-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${colorHex}"/>
+                <stop offset="55%" stop-color="${colorHex}"/>
+                <stop offset="100%" stop-color="${shadeHex}"/>
+              </linearGradient>
+              <linearGradient id="chr-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="35%" stop-color="#D4D4D8"/>
+                <stop offset="70%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#71717A"/>
+              </linearGradient>
+            </defs>
+            <text x="10" y="16" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="1.5">${code}</text>
+            <text x="190" y="16" text-anchor="end" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="7">SPEC // 2026</text>
+            ${shapes[type] || shapes.tee}
+            <rect x="90" y="48" width="20" height="6" rx="1" fill="#050505" stroke="url(#chr-${uid})" stroke-width="0.6" opacity="0.85"/>
+            <line x1="20" y1="228" x2="180" y2="228" stroke="#3f3f46" stroke-width="0.8"/>
+            <text x="100" y="240" text-anchor="middle" fill="#d4d4d8" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="1.8">${specLabel}</text>
+          </svg>
+        `;
+      }
+
+      const PRODUCTS = [
+        {
+          id: 'monolith-cropped-blazer',
+          code: 'SNDKT-CS-01',
+          name: 'MONOLITH CROPPED WOOL BLAZER',
+          category: 'corporate',
+          categoryLabel: 'CORPORATE STREET',
+          price: 8900,
+          description: 'Boxy cropped double-breasted blazer tailored in 310GSM tropical wool blend with brushed 316L chrome buttons.',
+          fabric: '310GSM TROPICAL WOOL BLEND',
+          fit: 'BOXY CROPPED // CHROME BUTTONS',
+          specLabel: '310GSM WOOL // CROPPED CUT',
+          mockupType: 'blazer',
+          colors: [
+            { name: 'Midnight Navy', hex: '#1E293B', shade: '#0F172A' },
+            { name: 'Obsidian Black', hex: '#18181B', shade: '#09090B' },
+            { name: 'Cobalt Slate', hex: '#475569', shade: '#1E293B' }
+          ],
+          modelImage: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'bgc-pleated-trousers',
+          code: 'SNDKT-CS-02',
+          name: 'BGC PLEATED TECH TROUSERS',
+          category: 'corporate',
+          categoryLabel: 'CORPORATE STREET',
+          price: 5400,
+          description: 'Wide-leg double-pleated tech twill trousers engineered with a concealed chrome D-ring key loop and water-repellent finish.',
+          fabric: '290GSM TECHNICAL WOOL-TWILL',
+          fit: 'WIDE-LEG DRAPE // 316L D-RING',
+          specLabel: 'DOUBLE PLEAT // CHROME D-RING',
+          mockupType: 'trouser',
+          colors: [
+            { name: 'Titanium Chrome', hex: '#64748B', shade: '#334155' },
+            { name: 'Sand Stone', hex: '#A89F91', shade: '#78716C' },
+            { name: 'Obsidian Black', hex: '#18181B', shade: '#09090B' }
+          ],
+          modelImage: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'boardroom-boxy-poplin',
+          code: 'SNDKT-CS-03',
+          name: 'BOARDROOM BOXY POPLIN SHIRT',
+          category: 'corporate',
+          categoryLabel: 'CORPORATE STREET',
+          price: 4200,
+          description: 'Architectural mercerized cotton poplin shirt with hidden placket, dropped shoulders, and twin utility chest pockets.',
+          fabric: '260GSM MERCERIZED POPLIN',
+          fit: 'BOXY ARCHITECTURAL // HIDDEN PLACKET',
+          specLabel: '260GSM POPLIN // TWIN POCKETS',
+          mockupType: 'overshirt',
+          colors: [
+            { name: 'Chalk White', hex: '#E4E4E7', shade: '#A1A1AA' },
+            { name: 'Midnight Navy', hex: '#1E3A5F', shade: '#0F1E33' },
+            { name: 'Obsidian Black', hex: '#18181B', shade: '#09090B' }
+          ],
+          modelImage: 'https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'executive-trench-shell',
+          code: 'SNDKT-CS-04',
+          name: 'EXECUTIVE TRENCH SHELL',
+          category: 'corporate',
+          categoryLabel: 'CORPORATE STREET',
+          price: 11500,
+          description: '3-layer weatherproof gabardine shell trench with YKK Excella chrome two-way zip and removable storm belt.',
+          fabric: '3-LAYER TECH GABARDINE',
+          fit: 'LONGLINE SHELL // YKK EXCELLA ZIP',
+          specLabel: '3L GABARDINE // YKK EXCELLA',
+          mockupType: 'trench',
+          colors: [
+            { name: 'Sand Stone', hex: '#B4A58D', shade: '#786D5F' },
+            { name: 'Obsidian Black', hex: '#18181B', shade: '#09090B' },
+            { name: 'Olive Drab', hex: '#3F4F3C', shade: '#242F22' }
+          ],
+          modelImage: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'chrome-zip-hoodie',
+          code: 'SNDKT-ST-05',
+          name: '480GSM CHROME-ZIP HOODIE',
+          category: 'casual',
+          categoryLabel: 'CASUAL STREET',
+          price: 5800,
+          description: 'Heavyweight 480GSM French terry boxy zip hoodie finished with a full-length YKK Excella liquid chrome zipper.',
+          fabric: '480GSM FRENCH TERRY',
+          fit: 'CROPPED BOXY // YKK EXCELLA CHROME ZIP',
+          specLabel: '480GSM TERRY // YKK EXCELLA',
+          mockupType: 'hoodie',
+          colors: [
+            { name: 'Titanium Chrome', hex: '#52525B', shade: '#27272A' },
+            { name: 'Oxblood', hex: '#5C1A24', shade: '#360D13' },
+            { name: 'Obsidian Black', hex: '#18181B', shade: '#09090B' }
+          ],
+          modelImage: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'heavyweight-utility-cargo',
+          code: 'SNDKT-ST-06',
+          name: 'HEAVYWEIGHT UTILITY CARGO',
+          category: 'casual',
+          categoryLabel: 'CASUAL STREET',
+          price: 5200,
+          description: 'Articulated nylon-cotton ripstop parachute cargos with brushed chrome snap hardware and adjustable bungee hems.',
+          fabric: '250GSM NYLON-COTTON RIPSTOP',
+          fit: 'ARTICULATED WIDE // CHROME SNAPS',
+          specLabel: 'RIPSTOP // CHROME HARDWARE',
+          mockupType: 'cargo',
+          colors: [
+            { name: 'Olive Drab', hex: '#43533E', shade: '#263023' },
+            { name: 'Obsidian Black', hex: '#18181B', shade: '#09090B' },
+            { name: 'Sand Stone', hex: '#A89F91', shade: '#78716C' }
+          ],
+          modelImage: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'syndicate-drop-shoulder-tee',
+          code: 'SNDKT-ST-07',
+          name: 'SYNDICATE BOXY DROP-SHOULDER TEE',
+          category: 'casual',
+          categoryLabel: 'CASUAL STREET',
+          price: 2450,
+          description: '320GSM combed cotton boxy tee with high-rib mock collar and metallic silver high-density chest typography.',
+          fabric: '320GSM COMBED HEAVY COTTON',
+          fit: 'DROP-SHOULDER BOXY // METALLIC PRINT',
+          specLabel: '320GSM COTTON // CHROME INK',
+          mockupType: 'tee',
+          colors: [
+            { name: 'Oxblood', hex: '#5C1A24', shade: '#360D13' },
+            { name: 'Chalk White', hex: '#E4E4E7', shade: '#A1A1AA' },
+            { name: 'Obsidian Black', hex: '#18181B', shade: '#09090B' }
+          ],
+          modelImage: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'liquid-stitch-bomber',
+          code: 'SNDKT-ST-08',
+          name: 'LIQUID-STITCH BOMBER JACKET',
+          category: 'casual',
+          categoryLabel: 'CASUAL STREET',
+          price: 7900,
+          description: 'Cropped ballistic matte nylon flight bomber detailed with reflective liquid-chrome contrast stitching and sleeve pocket.',
+          fabric: 'BALLISTIC MATTE NYLON TWILL',
+          fit: 'CROPPED FLIGHT // YKK EXCELLA ZIP',
+          specLabel: 'BALLISTIC NYLON // LIQUID STITCH',
+          mockupType: 'jacket',
+          colors: [
+            { name: 'Olive Drab', hex: '#3B4A38', shade: '#1F291D' },
+            { name: 'Midnight Navy', hex: '#1E293B', shade: '#0F172A' },
+            { name: 'Obsidian Black', hex: '#18181B', shade: '#09090B' }
+          ],
+          modelImage: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         4. APPLICATION STATE
+         ---------------------------------------------------------------------- */
+      const state = {
+        activeCategory: 'all',
+        globalViewMode: 'model',
+        activeSceneIndex: 0,
+        cart: [],
+        selectedSizes: {},
+        selectedColors: {},
+        quickViewProduct: null,
+        introTimer: null,
+        introMontageTimer: null,
+        introFailsafe: null,
+        introActive: true
+      };
+
+      PRODUCTS.forEach(p => {
+        state.selectedSizes[p.id] = 'M';
+        state.selectedColors[p.id] = 0;
+      });
+
+      const formatPHP = (amount) => '₱' + amount.toLocaleString('en-PH');
+
+      /* ----------------------------------------------------------------------
+         5. 4.2-SECOND SHOOTING STAR EFFECT OVER HERO LOGO (3–5 SECONDS)
+         - 0.0s – 0.4s: Bright chrome glint ignites at top-left of S
+         - 0.4s – 3.1s: Graceful arc across SNDKT MNL + 55+ stardust sparkles
+         - 3.1s – 4.2s: Sharp 4-point starburst lens flare at ® + soft fade
+         ---------------------------------------------------------------------- */
+      let starAnimId = null;
+
+      function triggerLogoShootingStar() {
+        const canvas = document.getElementById('logoStarCanvas');
+        const logoText = document.getElementById('hero-logo-text');
+        if (!canvas) return;
+
+        if (starAnimId) cancelAnimationFrame(starAnimId);
+
+        // Synchronized 4.2s metallic glint across the chrome letters
+        if (logoText) {
+          const stack = logoText.closest('.chrome-bevel-stack') || logoText;
+          stack.classList.remove('logo-glint-active');
+          void stack.offsetWidth;
+          stack.classList.add('logo-glint-active');
+        }
+
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(rect.width, 320);
+        const h = Math.max(rect.height, 140);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const startX = w * 0.06;
+        const startY = h * 0.42;
+        const endX = w * 0.92;
+        const endY = h * 0.28;
+        const ctrlX = w * 0.48;
+        const ctrlY = h * 0.14;
+
+        const particles = [];
+        const igniteEnd = 400;   // 0.0s – 0.4s
+        const glideEnd = 3100;   // 0.4s – 3.1s
+        const totalDuration = 4200; // 3.1s – 4.2s
+        const startTime = performance.now();
+
+        function getPoint(t) {
+          const u = 1 - t;
+          return {
+            x: u * u * startX + 2 * u * t * ctrlX + t * t * endX,
+            y: u * u * startY + 2 * u * t * ctrlY + t * t * endY
+          };
+        }
+
+        function drawStarburst(cx, cy, radius, alpha) {
+          if (alpha <= 0.01) return;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.globalAlpha = alpha;
+
+          const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 1.5);
+          glow.addColorStop(0, 'rgba(255, 255, 255, 1)');
+          glow.addColorStop(0.28, 'rgba(224, 242, 254, 0.78)');
+          glow.addColorStop(0.65, 'rgba(148, 163, 184, 0.2)');
+          glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(0, 0, radius * 1.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          for (let i = 0; i < 4; i++) {
+            ctx.save();
+            ctx.rotate((i * Math.PI) / 2);
+            ctx.beginPath();
+            ctx.moveTo(0, -radius * 1.65);
+            ctx.quadraticCurveTo(radius * 0.07, -radius * 0.07, radius * 0.24, 0);
+            ctx.quadraticCurveTo(radius * 0.07, radius * 0.07, 0, radius * 1.65);
+            ctx.quadraticCurveTo(-radius * 0.07, radius * 0.07, -radius * 0.24, 0);
+            ctx.quadraticCurveTo(-radius * 0.07, -radius * 0.07, 0, -radius * 1.65);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          ctx.rotate(Math.PI / 4);
+          ctx.globalAlpha = alpha * 0.55;
+          for (let i = 0; i < 4; i++) {
+            ctx.save();
+            ctx.rotate((i * Math.PI) / 2);
+            ctx.beginPath();
+            ctx.moveTo(0, -radius * 0.75);
+            ctx.lineTo(radius * 0.05, 0);
+            ctx.lineTo(0, radius * 0.75);
+            ctx.lineTo(-radius * 0.05, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+          ctx.restore();
+        }
+
+        function animateStar(now) {
+          const elapsed = now - startTime;
+          ctx.clearRect(0, 0, w, h);
+
+          if (elapsed <= igniteEnd) {
+            // Phase 1 (0.0s – 0.4s): Initial bright chrome glint ignites at top-left of S
+            const p = elapsed / igniteEnd;
+            const r = 6 + Math.sin(p * Math.PI) * 18;
+            drawStarburst(startX, startY, r, Math.min(1, p * 1.4));
+          } else if (elapsed <= glideEnd) {
+            // Phase 2 (0.4s – 3.1s): Shooting star glides gracefully across SNDKT MNL
+            const rawT = (elapsed - igniteEnd) / (glideEnd - igniteEnd);
+            // Smooth ease-in-out cubic
+            const t = rawT < 0.5
+              ? 4 * rawT * rawT * rawT
+              : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+
+            const head = getPoint(t);
+
+            // Spawn 55+ drifting, twinkling stardust sparkles across the 2.7s glide
+            if (Math.random() < 0.75) {
+              particles.push({
+                x: head.x + (Math.random() - 0.5) * 12,
+                y: head.y + (Math.random() - 0.5) * 12,
+                vx: -0.45 - Math.random() * 0.85,
+                vy: (Math.random() - 0.4) * 0.75,
+                size: 0.9 + Math.random() * 2.1,
+                life: 1.0,
+                decay: 0.009 + Math.random() * 0.012,
+                twinkleOffset: Math.random() * Math.PI * 2
+              });
+            }
+
+            // Long tapered silver-blue-white plasma tail
+            const tailSteps = 32;
+            const tailSpan = Math.min(0.36, t);
+            for (let i = 0; i < tailSteps; i++) {
+              const segT0 = t - (i / tailSteps) * tailSpan;
+              const segT1 = t - ((i + 1) / tailSteps) * tailSpan;
+              if (segT1 < 0) break;
+              const p0 = getPoint(segT0);
+              const p1 = getPoint(segT1);
+              const ratio = 1 - i / tailSteps;
+              ctx.strokeStyle = `rgba(226, 238, 255, ${ratio * 0.88})`;
+              ctx.lineWidth = Math.max(0.5, ratio * 4.8);
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(p0.x, p0.y);
+              ctx.lineTo(p1.x, p1.y);
+              ctx.stroke();
+            }
+
+            // Luminous chrome-white head + radial bloom
+            const headGlow = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 26);
+            headGlow.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            headGlow.addColorStop(0.35, 'rgba(224, 242, 254, 0.8)');
+            headGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = headGlow;
+            ctx.beginPath();
+            ctx.arc(head.x, head.y, 26, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(head.x, head.y, 3.4, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // Phase 3 (3.1s – 4.2s): Sharp 4-point starburst lens flare at ® that blooms and fades
+            const burstT = Math.min(1, (elapsed - glideEnd) / (totalDuration - glideEnd));
+            const flareRadius = 14 + Math.sin(burstT * Math.PI) * 26;
+            const flareAlpha = 1 - Math.pow(burstT, 1.5);
+            drawStarburst(endX, endY, flareRadius, flareAlpha);
+          }
+
+          // Render & update drifting, twinkling stardust sparkles
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life -= p.decay;
+            if (p.life <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            const twinkle = 0.6 + 0.4 * Math.sin(now * 0.015 + p.twinkleOffset);
+            ctx.fillStyle = `rgba(240, 248, 255, ${p.life * twinkle * 0.95})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (elapsed < totalDuration || particles.length > 0) {
+            starAnimId = requestAnimationFrame(animateStar);
+          } else {
+            ctx.clearRect(0, 0, w, h);
+            starAnimId = null;
+          }
+        }
+
+        starAnimId = requestAnimationFrame(animateStar);
+      }
+
+      const heroLogoWrap = document.getElementById('hero-logo-wrap');
+      if (heroLogoWrap) {
+        heroLogoWrap.addEventListener('click', triggerLogoShootingStar);
+      }
+
+      /* ----------------------------------------------------------------------
+         6. FAST KINETIC MARVEL-STYLE INTRO CONTROLLER (~3.8s + 4.6s FAIL-SAFE)
+         ---------------------------------------------------------------------- */
+      const introEl = document.getElementById('cinematic-intro');
+      const introTextEl = document.getElementById('intro-text');
+      const introBgEl = document.getElementById('intro-bg-frame');
+      const introShutterEl = document.getElementById('intro-shutter-flash');
+      const introProgressEl = document.getElementById('intro-progress-bar');
+      const introPercentEl = document.getElementById('intro-percent');
+      const introFrameCounter = document.getElementById('intro-frame-counter');
+
+      function finishIntro(withFlash = true) {
+        if (!introEl) return;
+        const wasActive = state.introActive;
+        state.introActive = false;
+        clearTimeout(state.introTimer);
+        clearInterval(state.introMontageTimer);
+        clearTimeout(state.introFailsafe);
+
+        if (withFlash && introShutterEl) {
+          introShutterEl.style.opacity = '0.88';
+          setTimeout(() => { introShutterEl.style.opacity = '0'; }, 120);
+        }
+
+        introEl.style.opacity = '0';
+        introEl.style.pointerEvents = 'none';
+        setTimeout(() => {
+          if (!state.introActive) {
+            introEl.style.display = 'none';
+          }
+        }, 500);
+
+        if (wasActive) {
+          setTimeout(triggerLogoShootingStar, 160);
+        }
+      }
+
+      function runCinematicIntro() {
+        if (!introEl) return;
+        clearTimeout(state.introTimer);
+        clearInterval(state.introMontageTimer);
+        clearTimeout(state.introFailsafe);
+        state.introActive = true;
+
+        introEl.style.display = 'flex';
+        introEl.style.pointerEvents = 'auto';
+        void introEl.offsetWidth;
+        introEl.style.opacity = '1';
+
+        let bgIdx = 0;
+        if (introBgEl) introBgEl.style.backgroundImage = `url('${INTRO_MONTAGE_FRAMES[0]}')`;
+        state.introMontageTimer = setInterval(() => {
+          bgIdx = (bgIdx + 1) % INTRO_MONTAGE_FRAMES.length;
+          if (introBgEl) {
+            introBgEl.style.backgroundImage = `url('${INTRO_MONTAGE_FRAMES[bgIdx]}')`;
+            introBgEl.style.transform = `scale(${(1.04 + (bgIdx % 3) * 0.03).toFixed(2)})`;
+          }
+        }, 90);
+
+        let beatIndex = 0;
+        const totalBeats = INTRO_BEATS.length;
+
+        function nextBeat() {
+          if (!state.introActive) return;
+          if (beatIndex >= totalBeats) {
+            finishIntro(true);
+            return;
+          }
+
+          const beat = INTRO_BEATS[beatIndex];
+          if (introFrameCounter) {
+            introFrameCounter.textContent = `CUT ${String(beatIndex + 1).padStart(2, '0')}/${totalBeats}`;
+          }
+
+          if (introTextEl) {
+            introTextEl.className = 'font-display text-4xl sm:text-6xl md:text-7xl uppercase tracking-wider leading-none min-h-[1.25em]';
+            void introTextEl.offsetWidth;
+            introTextEl.textContent = beat.text;
+
+            if (beat.style === 'flash') {
+              introTextEl.classList.add('intro-flash-block', 'intro-kinetic-punch');
+            } else if (beat.style === 'slice') {
+              introTextEl.classList.add(beat.chrome ? 'liquid-chrome-text' : 'text-white', 'intro-kinetic-slice');
+            } else {
+              introTextEl.classList.add(beat.chrome ? 'liquid-chrome-text' : 'text-white', 'intro-kinetic-punch');
+            }
+          }
+
+          if (introShutterEl && beatIndex > 0 && beatIndex % 4 === 0) {
+            introShutterEl.style.opacity = '0.26';
+            setTimeout(() => { introShutterEl.style.opacity = '0'; }, 70);
+          }
+
+          const pct = Math.round(((beatIndex + 1) / totalBeats) * 100);
+          if (introProgressEl) introProgressEl.style.width = `${pct}%`;
+          if (introPercentEl) introPercentEl.textContent = `${pct}%`;
+
+          const delay = beatIndex === totalBeats - 1 ? 420 : 185;
+          beatIndex++;
+          state.introTimer = setTimeout(nextBeat, delay);
+        }
+
+        nextBeat();
+
+        // Guaranteed 4.6-second hard fail-safe timeout
+        state.introFailsafe = setTimeout(() => finishIntro(false), 4600);
+      }
+
+      const skipBtn = document.getElementById('skip-intro-btn');
+      if (skipBtn) skipBtn.addEventListener('click', () => finishIntro(false));
+
+      document.addEventListener('keydown', (e) => {
+        if (state.introActive && (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter')) {
+          e.preventDefault();
+          finishIntro(false);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         7. HERO VIDEO (Download.mp4 + 2.5s FALLBACK + DRAG-DROP + CONTROLS)
+         ---------------------------------------------------------------------- */
+      const heroSection = document.getElementById('hero');
+      const heroVideo = document.getElementById('heroVideo');
+      const heroFallbackImg = document.getElementById('hero-fallback-img');
+      const heroVideoToggle = document.getElementById('hero-video-toggle');
+      let heroFallbackTried = false;
+
+      if (heroVideo) {
+        heroVideo.muted = true;
+      }
+
+      function updateReelToggleText() {
+        if (!heroVideoToggle || !heroVideo) return;
+        const reelNum = `REEL 0${state.activeSceneIndex + 1}`;
+        heroVideoToggle.textContent = `${reelNum} // ${heroVideo.paused ? 'PLAY' : 'PAUSE'}`;
+      }
+
+      function switchToFallbackVideo() {
+        const currentScene = CAMPAIGN_SCENES[state.activeSceneIndex];
+        if (!heroVideo || heroFallbackTried || !currentScene || !currentScene.fallbackVideo) {
+          if (heroVideo) heroVideo.style.opacity = '0';
+          return;
+        }
+        heroFallbackTried = true;
+        heroVideo.src = currentScene.fallbackVideo;
+        heroVideo.load();
+        heroVideo.play().then(() => {
+          heroVideo.style.opacity = '1';
+          updateReelToggleText();
+        }).catch(() => {
+          heroVideo.style.opacity = '0';
+        });
+      }
+
+      if (heroVideo) {
+        heroVideo.addEventListener('timeupdate', () => {
+          if (state.activeSceneIndex === 0 && heroVideo.currentTime >= 19.0) {
+            heroVideo.currentTime = 0;
+            heroVideo.play().catch(() => {});
+          }
+        });
+
+        heroVideo.addEventListener('error', switchToFallbackVideo);
+
+        setTimeout(() => {
+          if (heroVideo.readyState === 0) {
+            switchToFallbackVideo();
+          }
+        }, 2500);
+      }
+
+      if (heroVideoToggle && heroVideo) {
+        heroVideoToggle.addEventListener('click', () => {
+          if (heroVideo.paused) {
+            heroVideo.play().catch(() => {});
+          } else {
+            heroVideo.pause();
+          }
+          updateReelToggleText();
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         7B. SOUNDCLOUD WIDGET API & FLOATING CHROME AUDIO DOCK CONTROLLER
+         ---------------------------------------------------------------------- */
+      const scIframe = document.getElementById('scPlayerIframe');
+      const heroSoundtrackToggle = document.getElementById('hero-soundtrack-toggle');
+      const dockPlayBtn = document.getElementById('dock-play-btn');
+      const dockEq = document.getElementById('dock-eq');
+      const dockMuteBtn = document.getElementById('dock-mute-btn');
+      const dockVolumeSlider = document.getElementById('dock-volume-slider');
+      const dockEmbedToggle = document.getElementById('dock-embed-toggle');
+      const scPopover = document.getElementById('sc-embed-popover');
+      const scPopoverClose = document.getElementById('sc-popover-close');
+
+      const scState = {
+        widget: null,
+        ready: false,
+        playing: false,
+        muted: false,
+        volume: 80,
+        popoverOpen: false
+      };
+
+      function syncSoundtrackUI() {
+        if (dockPlayBtn) dockPlayBtn.textContent = scState.playing ? '❚❚' : '▶';
+        if (dockEq) dockEq.classList.toggle('is-playing', scState.playing);
+        if (heroSoundtrackToggle) {
+          heroSoundtrackToggle.textContent = scState.playing ? '♪ SOUNDTRACK: PLAYING' : '♪ SOUNDTRACK: OFF';
+          heroSoundtrackToggle.classList.toggle('text-white', scState.playing);
+        }
+        if (dockMuteBtn) {
+          dockMuteBtn.textContent = scState.muted || scState.volume === 0 ? 'MUTE' : 'VOL';
+        }
+      }
+
+      function setPopoverOpen(open) {
+        if (!scPopover) return;
+        scState.popoverOpen = open;
+        if (open) {
+          scPopover.classList.remove('hidden');
+          void scPopover.offsetWidth;
+          scPopover.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+          if (dockEmbedToggle) dockEmbedToggle.textContent = 'EMBED ▼';
+        } else {
+          scPopover.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+          if (dockEmbedToggle) dockEmbedToggle.textContent = 'EMBED ▲';
+          setTimeout(() => {
+            if (!scState.popoverOpen) scPopover.classList.add('hidden');
+          }, 280);
+        }
+      }
+
+      function initSoundCloudWidget() {
+        if (!scIframe || typeof window.SC === 'undefined' || !window.SC.Widget) return;
+        try {
+          const widget = window.SC.Widget(scIframe);
+          scState.widget = widget;
+
+          widget.bind(window.SC.Widget.Events.READY, () => {
+            scState.ready = true;
+            widget.setVolume(scState.volume);
+          });
+
+          widget.bind(window.SC.Widget.Events.PLAY, () => {
+            scState.playing = true;
+            syncSoundtrackUI();
+          });
+
+          widget.bind(window.SC.Widget.Events.PAUSE, () => {
+            scState.playing = false;
+            syncSoundtrackUI();
+          });
+
+          widget.bind(window.SC.Widget.Events.FINISH, () => {
+            widget.seekTo(0);
+            widget.play();
+          });
+        } catch (err) {
+          // Fallback to manual iframe interaction
+        }
+      }
+
+      function toggleSoundtrackPlayback() {
+        if (heroVideo) heroVideo.muted = true;
+        if (!scState.widget || !scState.ready) {
+          setPopoverOpen(true);
+          showToast('OPENED SOUNDCLOUD DECK — PRESS PLAY');
+          return;
+        }
+        if (scState.playing) {
+          scState.widget.pause();
+        } else {
+          scState.widget.play();
+          // If browser autoplay policy blocks programmatic play, reveal the deck gracefully
+          setTimeout(() => {
+            if (!scState.playing) {
+              setPopoverOpen(true);
+            }
+          }, 900);
+        }
+      }
+
+      if (heroSoundtrackToggle) heroSoundtrackToggle.addEventListener('click', toggleSoundtrackPlayback);
+      if (dockPlayBtn) dockPlayBtn.addEventListener('click', toggleSoundtrackPlayback);
+      if (dockEmbedToggle) dockEmbedToggle.addEventListener('click', () => setPopoverOpen(!scState.popoverOpen));
+      if (scPopoverClose) scPopoverClose.addEventListener('click', () => setPopoverOpen(false));
+
+      if (dockVolumeSlider) {
+        dockVolumeSlider.addEventListener('input', (e) => {
+          const val = parseInt(e.target.value, 10);
+          scState.volume = val;
+          scState.muted = val === 0;
+          if (scState.widget && scState.ready) {
+            scState.widget.setVolume(val);
+          }
+          syncSoundtrackUI();
+        });
+      }
+
+      if (dockMuteBtn) {
+        dockMuteBtn.addEventListener('click', () => {
+          scState.muted = !scState.muted;
+          const targetVol = scState.muted ? 0 : (scState.volume || 80);
+          if (dockVolumeSlider) dockVolumeSlider.value = targetVol;
+          if (scState.widget && scState.ready) {
+            scState.widget.setVolume(targetVol);
+          }
+          syncSoundtrackUI();
+        });
+      }
+
+      function renderCampaignFilmstrip() {
+        const container = document.getElementById('campaign-filmstrip');
+        if (!container) return;
+        const renderSet = (setKey) => CAMPAIGN_SCENES.map((scene) => {
+          const isActive = scene.id === state.activeSceneIndex;
+          return `
+            <button
+              type="button"
+              data-marquee-set="${setKey}"
+              onclick="selectHeroScene(${scene.id})"
+              class="campaign-card flex items-center gap-3 text-left shrink-0 px-3 py-2 rounded-xl transition-colors cursor-pointer border ${
+                isActive
+                  ? 'border-white/85 bg-white/15 shadow-[0_0_18px_rgba(255,255,255,0.22)]'
+                  : 'border-white/15 hover:border-white/45 hover:bg-white/10 opacity-85 hover:opacity-100'
+              }"
+            >
+              <img
+                src="${scene.thumb}"
+                alt="${scene.title}"
+                draggable="false"
+                class="w-16 h-10 sm:w-20 sm:h-12 object-cover rounded-lg contrast-105 saturate-110"
+              />
+              <div class="pr-2">
+                <div class="font-display text-xs uppercase tracking-wider text-white leading-tight">${scene.title}</div>
+                <div class="font-mono text-[9px] text-zinc-300 uppercase tracking-wider mt-0.5">${scene.subtitle}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        // Two identical sets so translate3d(0,0,0) -> translate3d(-50%,0,0) loops with zero seam
+        container.innerHTML = renderSet('a') + renderSet('b');
+      }
+
+      window.selectHeroScene = function (index) {
+        state.activeSceneIndex = index;
+        heroFallbackTried = false;
+        const scene = CAMPAIGN_SCENES[index];
+        if (!scene) return;
+
+        const badge = document.getElementById('hero-scene-badge');
+        if (heroFallbackImg) heroFallbackImg.src = scene.image;
+        if (heroVideo) {
+          heroVideo.style.opacity = '0.2';
+          setTimeout(() => {
+            heroVideo.poster = scene.image;
+            heroVideo.src = scene.video;
+            heroVideo.load();
+            heroVideo.play().then(() => {
+              heroVideo.style.opacity = '1';
+              updateReelToggleText();
+            }).catch(() => {
+              heroVideo.style.opacity = '0';
+              updateReelToggleText();
+            });
+          }, 180);
+        }
+
+        if (badge) badge.textContent = `NOW PLAYING: ${scene.title} // ${scene.subtitle}`;
+        updateReelToggleText();
+        renderCampaignFilmstrip();
+      };
+
+      /* ----------------------------------------------------------------------
+         8. PRODUCT CATALOG RENDERING & INTERACTIONS
+         ---------------------------------------------------------------------- */
+      function renderProducts() {
+        const grid = document.getElementById('product-grid');
+        if (!grid) return;
+
+        const filtered = state.activeCategory === 'all'
+          ? PRODUCTS
+          : PRODUCTS.filter(p => p.category === state.activeCategory);
+
+        grid.innerHTML = filtered.map(product => {
+          const selectedSize = state.selectedSizes[product.id] || 'M';
+          const colorIdx = state.selectedColors[product.id] || 0;
+          const activeColor = product.colors[colorIdx];
+          const forceMockupClass = state.globalViewMode === 'mockup' ? 'force-mockup' : '';
+          const mockupSVG = createGarmentMockupSVG(
+            product.mockupType,
+            product.code,
+            product.specLabel,
+            activeColor.hex,
+            activeColor.shade
+          );
+
+          return `
+            <article class="product-card ${forceMockupClass} group flex flex-col rounded-2xl overflow-hidden chrome-border-box transition-transform duration-300 hover:-translate-y-1">
+              <div class="media-protected-wrap relative aspect-[3/4] bg-black overflow-hidden cursor-pointer" onclick="openQuickView('${product.id}')">
+                <div class="media-glaze"></div>
+                <img
+                  src="${product.modelImage}"
+                  alt="${product.name}"
+                  draggable="false"
+                  onerror="this.style.opacity='0'; this.parentElement.querySelector('.mockup-layer').style.opacity='1';"
+                  class="media-protected-img w-full h-full object-cover contrast-105 saturate-110 transition-transform duration-700 group-hover:scale-105"
+                />
+
+                <div class="mockup-layer absolute inset-0 blueprint-grid flex flex-col items-center justify-center p-6 z-10">
+                  ${mockupSVG}
+                  <span class="mt-2 font-mono text-[9px] tracking-[0.25em] uppercase text-zinc-200">${activeColor.name}</span>
+                </div>
+
+                <div class="absolute top-3.5 left-3.5 z-20 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 font-mono text-[9px] tracking-[0.2em] uppercase text-zinc-200">
+                  ${product.categoryLabel}
+                </div>
+
+                <div class="absolute bottom-3.5 right-3.5 z-20 px-3 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-white/20 font-mono text-[10px] tracking-[0.15em] uppercase text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                  QUICK VIEW +
+                </div>
+              </div>
+
+              <div class="p-5 flex-1 flex flex-col justify-between bg-[#0B0B0D]">
+                <div>
+                  <div class="font-mono text-[9px] tracking-[0.2em] text-zinc-500 uppercase mb-1">${product.fabric}</div>
+                  <h3 class="font-display text-base uppercase tracking-wide text-white leading-snug">
+                    ${product.name}
+                  </h3>
+                  <div class="flex items-center justify-between mt-1.5">
+                    <div class="font-mono text-sm text-white font-semibold">${formatPHP(product.price)}</div>
+                    <span class="font-mono text-[10px] text-zinc-400 uppercase">${activeColor.name}</span>
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-white/10 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] text-zinc-500 uppercase tracking-widest">COLOR</span>
+                    <div class="flex items-center gap-2">
+                      ${product.colors.map((c, idx) => `
+                        <button
+                          type="button"
+                          onclick="selectCardColor('${product.id}', ${idx})"
+                          title="${c.name}"
+                          style="background-color: ${c.hex};"
+                          class="w-5 h-5 rounded-full transition-all cursor-pointer ${
+                            idx === colorIdx
+                              ? 'ring-2 ring-white ring-offset-2 ring-offset-[#0B0B0D] scale-110'
+                              : 'border border-white/30 opacity-85 hover:opacity-100'
+                          }"
+                        ></button>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] text-zinc-500 uppercase tracking-widest">SIZE</span>
+                    <div class="flex items-center gap-1.5">
+                      ${['S', 'M', 'L', 'XL'].map(size => `
+                        <button
+                          type="button"
+                          onclick="selectCardSize('${product.id}', '${size}')"
+                          class="w-7 h-7 rounded-md font-mono text-[10px] transition-all cursor-pointer ${
+                            selectedSize === size
+                              ? 'chrome-surface font-bold'
+                              : 'border border-white/15 text-zinc-300 hover:border-white/50 hover:text-white'
+                          }"
+                        >
+                          ${size}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button
+                      type="button"
+                      onclick="openQuickView('${product.id}')"
+                      class="py-2.5 rounded-full border border-white/20 font-mono text-[10px] tracking-[0.15em] uppercase text-zinc-200 hover:border-white hover:text-white transition-all cursor-pointer"
+                    >
+                      QUICK VIEW
+                    </button>
+                    <button
+                      type="button"
+                      onclick="addToBag('${product.id}')"
+                      class="py-2.5 rounded-full chrome-surface font-mono text-[10px] tracking-[0.15em] uppercase font-bold cursor-pointer"
+                    >
+                      ADD TO BAG
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      window.selectCardColor = function (productId, colorIdx) {
+        state.selectedColors[productId] = colorIdx;
+        renderProducts();
+      };
+
+      window.selectCardSize = function (productId, size) {
+        state.selectedSizes[productId] = size;
+        renderProducts();
+      };
+
+      function updateFilterButtons() {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          const isActive = btn.dataset.category === state.activeCategory;
+          btn.className = isActive
+            ? 'filter-btn active px-5 py-2.5 rounded-full font-mono text-xs tracking-[0.15em] uppercase transition-all chrome-surface font-semibold cursor-pointer'
+            : 'filter-btn px-5 py-2.5 rounded-full font-mono text-xs tracking-[0.15em] uppercase transition-all border border-white/20 text-zinc-300 hover:border-white/60 hover:text-white cursor-pointer';
+        });
+      }
+
+      window.filterAndScroll = function (category) {
+        state.activeCategory = category;
+        updateFilterButtons();
+        renderProducts();
+        const col = document.getElementById('collection');
+        if (col) col.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.category;
+          updateFilterButtons();
+          renderProducts();
+        });
+      });
+
+      const viewModelBtn = document.getElementById('view-model-btn');
+      const viewMockupBtn = document.getElementById('view-mockup-btn');
+
+      if (viewModelBtn && viewMockupBtn) {
+        viewModelBtn.addEventListener('click', () => {
+          state.globalViewMode = 'model';
+          viewModelBtn.className = 'px-4 py-2 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase transition-all chrome-surface font-semibold cursor-pointer';
+          viewMockupBtn.className = 'px-4 py-2 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase transition-all text-zinc-300 hover:text-white cursor-pointer';
+          renderProducts();
+        });
+
+        viewMockupBtn.addEventListener('click', () => {
+          state.globalViewMode = 'mockup';
+          viewMockupBtn.className = 'px-4 py-2 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase transition-all chrome-surface font-semibold cursor-pointer';
+          viewModelBtn.className = 'px-4 py-2 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase transition-all text-zinc-300 hover:text-white cursor-pointer';
+          renderProducts();
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         9. QUICK VIEW MODAL
+         ---------------------------------------------------------------------- */
+      const qvModal = document.getElementById('quick-view-modal');
+      const qvModelImg = document.getElementById('qv-model-img');
+      const qvMockupContainer = document.getElementById('qv-mockup-container');
+      const qvTabModel = document.getElementById('qv-tab-model');
+      const qvTabMockup = document.getElementById('qv-tab-mockup');
+
+      function renderQuickViewMockup() {
+        const product = state.quickViewProduct;
+        if (!product || !qvMockupContainer) return;
+        const color = product.colors[state.selectedColors[product.id] || 0];
+        qvMockupContainer.innerHTML = createGarmentMockupSVG(
+          product.mockupType,
+          product.code,
+          product.specLabel,
+          color.hex,
+          color.shade
+        );
+        const colorLabel = document.getElementById('qv-color-name');
+        if (colorLabel) colorLabel.textContent = color.name;
+      }
+
+      function renderQuickViewColors() {
+        const product = state.quickViewProduct;
+        const el = document.getElementById('qv-colors');
+        if (!product || !el) return;
+        const currentIdx = state.selectedColors[product.id] || 0;
+        el.innerHTML = product.colors.map((c, idx) => `
+          <button
+            type="button"
+            onclick="selectQuickViewColor(${idx})"
+            title="${c.name}"
+            style="background-color: ${c.hex};"
+            class="w-7 h-7 rounded-full transition-all cursor-pointer ${
+              idx === currentIdx
+                ? 'ring-2 ring-white ring-offset-2 ring-offset-[#0B0B0D] scale-110'
+                : 'border border-white/30 opacity-85 hover:opacity-100'
+            }"
+          ></button>
+        `).join('');
+      }
+
+      function renderQuickViewSizes() {
+        const product = state.quickViewProduct;
+        const el = document.getElementById('qv-sizes');
+        if (!product || !el) return;
+        const current = state.selectedSizes[product.id] || 'M';
+        el.innerHTML = ['S', 'M', 'L', 'XL'].map(size => `
+          <button
+            type="button"
+            onclick="selectQuickViewSize('${size}')"
+            class="py-2.5 rounded-lg font-mono text-xs transition-all cursor-pointer ${
+              current === size
+                ? 'chrome-surface font-bold'
+                : 'border border-white/20 text-zinc-300 hover:border-white'
+            }"
+          >
+            ${size}
+          </button>
+        `).join('');
+      }
+
+      function setQuickViewTab(tab) {
+        if (!qvMockupContainer || !qvTabModel || !qvTabMockup) return;
+        if (tab === 'model') {
+          qvMockupContainer.classList.add('opacity-0', 'pointer-events-none');
+          qvTabModel.className = 'px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider chrome-surface font-semibold cursor-pointer';
+          qvTabMockup.className = 'px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-zinc-300 hover:text-white border border-white/15 cursor-pointer';
+        } else {
+          qvMockupContainer.classList.remove('opacity-0', 'pointer-events-none');
+          qvTabMockup.className = 'px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider chrome-surface font-semibold cursor-pointer';
+          qvTabModel.className = 'px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-zinc-300 hover:text-white border border-white/15 cursor-pointer';
+        }
+      }
+
+      window.openQuickView = function (productId) {
+        const product = PRODUCTS.find(p => p.id === productId);
+        if (!product || !qvModal) return;
+        state.quickViewProduct = product;
+
+        document.getElementById('qv-category').textContent = `${product.categoryLabel} // ${product.code}`;
+        document.getElementById('qv-title').textContent = product.name;
+        document.getElementById('qv-price').textContent = formatPHP(product.price);
+        document.getElementById('qv-desc').textContent = product.description;
+        document.getElementById('qv-fabric').textContent = product.fabric;
+        document.getElementById('qv-fit').textContent = product.fit;
+
+        if (qvModelImg) {
+          qvModelImg.src = product.modelImage;
+          qvModelImg.alt = product.name;
+        }
+
+        renderQuickViewMockup();
+        setQuickViewTab('model');
+        renderQuickViewColors();
+        renderQuickViewSizes();
+
+        qvModal.classList.remove('hidden');
+        qvModal.classList.add('flex');
+      };
+
+      window.selectQuickViewColor = function (idx) {
+        if (!state.quickViewProduct) return;
+        state.selectedColors[state.quickViewProduct.id] = idx;
+        renderQuickViewColors();
+        renderQuickViewMockup();
+        renderProducts();
+      };
+
+      window.selectQuickViewSize = function (size) {
+        if (!state.quickViewProduct) return;
+        state.selectedSizes[state.quickViewProduct.id] = size;
+        renderQuickViewSizes();
+        renderProducts();
+      };
+
+      function closeQuickView() {
+        if (!qvModal) return;
+        qvModal.classList.add('hidden');
+        qvModal.classList.remove('flex');
+      }
+
+      if (qvTabModel) qvTabModel.addEventListener('click', () => setQuickViewTab('model'));
+      if (qvTabMockup) qvTabMockup.addEventListener('click', () => setQuickViewTab('mockup'));
+      const closeQvBtn = document.getElementById('close-quick-view');
+      if (closeQvBtn) closeQvBtn.addEventListener('click', closeQuickView);
+      if (qvModal) {
+        qvModal.addEventListener('click', (e) => {
+          if (e.target === qvModal) closeQuickView();
+        });
+      }
+      const qvAddBtn = document.getElementById('qv-add-btn');
+      if (qvAddBtn) {
+        qvAddBtn.addEventListener('click', () => {
+          if (state.quickViewProduct) {
+            window.addToBag(state.quickViewProduct.id);
+            closeQuickView();
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         10. SHOPPING BAG DRAWER (FREE BGC SAME-DAY COURIER AT ₱6,000+)
+         ---------------------------------------------------------------------- */
+      const bagDrawer = document.getElementById('bag-drawer');
+      const bagBackdrop = document.getElementById('bag-backdrop');
+
+      function openBag() {
+        if (!bagBackdrop || !bagDrawer) return;
+        bagBackdrop.classList.remove('hidden');
+        void bagBackdrop.offsetWidth;
+        bagBackdrop.classList.remove('opacity-0');
+        bagDrawer.classList.remove('translate-x-full');
+        const conf = document.getElementById('checkout-confirmation');
+        if (conf) conf.classList.add('hidden');
+      }
+
+      function closeBag() {
+        if (!bagBackdrop || !bagDrawer) return;
+        bagBackdrop.classList.add('opacity-0');
+        bagDrawer.classList.add('translate-x-full');
+        setTimeout(() => bagBackdrop.classList.add('hidden'), 300);
+      }
+
+      const openBagBtn = document.getElementById('open-bag-btn');
+      const closeBagBtn = document.getElementById('close-bag-btn');
+      if (openBagBtn) openBagBtn.addEventListener('click', openBag);
+      if (closeBagBtn) closeBagBtn.addEventListener('click', closeBag);
+      if (bagBackdrop) bagBackdrop.addEventListener('click', closeBag);
+
+      window.addToBag = function (productId) {
+        const product = PRODUCTS.find(p => p.id === productId);
+        if (!product) return;
+        const size = state.selectedSizes[productId] || 'M';
+        const color = product.colors[state.selectedColors[productId] || 0].name;
+        const existing = state.cart.find(item => item.id === productId && item.size === size && item.color === color);
+
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.modelImage,
+            size,
+            color,
+            qty: 1
+          });
+        }
+
+        renderBag();
+        showToast(`${product.name} (${color} / ${size}) ADDED`);
+      };
+
+      window.updateCartQty = function (index, delta) {
+        if (!state.cart[index]) return;
+        state.cart[index].qty += delta;
+        if (state.cart[index].qty <= 0) {
+          state.cart.splice(index, 1);
+        }
+        renderBag();
+      };
+
+      window.removeCartItem = function (index) {
+        state.cart.splice(index, 1);
+        renderBag();
+      };
+
+      function renderBag() {
+        const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        const navCount = document.getElementById('nav-bag-count');
+        const subtitle = document.getElementById('bag-subtitle');
+        const subtotalEl = document.getElementById('bag-subtotal');
+        if (navCount) navCount.textContent = totalItems;
+        if (subtitle) subtitle.textContent = `${totalItems} ${totalItems === 1 ? 'ITEM' : 'ITEMS'} SELECTED`;
+        if (subtotalEl) subtotalEl.textContent = formatPHP(subtotal);
+
+        const threshold = 10000;
+        const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+        const bar = document.getElementById('courier-progress-bar');
+        const statusText = document.getElementById('courier-status-text');
+        if (bar) bar.style.width = `${pct}%`;
+        if (statusText) {
+          statusText.textContent = subtotal >= threshold
+            ? '✓ UNLOCKED: FREE BGC SAME-DAY COURIER'
+            : `ADD ${formatPHP(threshold - subtotal)} FOR FREE BGC SAME-DAY COURIER`;
+        }
+
+        const container = document.getElementById('bag-items-container');
+        if (!container) return;
+
+        if (state.cart.length === 0) {
+          container.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center text-center py-16">
+              <div class="font-mono text-xs tracking-[0.25em] text-zinc-500 uppercase mb-2">YOUR BAG IS EMPTY</div>
+              <p class="font-serif text-zinc-400 text-sm max-w-xs">Explore Archive 01 casual and corporate streetwear silhouettes.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = state.cart.map((item, idx) => `
+          <div class="flex gap-4 pb-5 border-b border-white/10">
+            <img src="${item.image}" alt="${item.name}" draggable="false" class="w-20 h-24 object-cover rounded-lg contrast-105 saturate-110 border border-white/15" />
+            <div class="flex-1 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-display text-xs uppercase text-white leading-snug">${item.name}</div>
+                  <div class="font-mono text-[10px] text-zinc-400 uppercase mt-1">${item.color} &bull; SIZE ${item.size}</div>
+                </div>
+                <button type="button" onclick="removeCartItem(${idx})" class="font-mono text-[10px] text-zinc-500 hover:text-white cursor-pointer" title="Remove">✕</button>
+              </div>
+              <div class="flex items-center justify-between mt-3">
+                <div class="inline-flex items-center border border-white/20 rounded-full">
+                  <button type="button" onclick="updateCartQty(${idx}, -1)" class="px-2.5 py-1 font-mono text-xs text-zinc-300 hover:text-white cursor-pointer">−</button>
+                  <span class="px-2 font-mono text-xs text-white">${item.qty}</span>
+                  <button type="button" onclick="updateCartQty(${idx}, 1)" class="px-2.5 py-1 font-mono text-xs text-zinc-300 hover:text-white cursor-pointer">+</button>
+                </div>
+                <span class="font-mono text-xs text-white font-semibold">${formatPHP(item.price * item.qty)}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const checkoutBtn = document.getElementById('checkout-btn');
+      if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', () => {
+          const conf = document.getElementById('checkout-confirmation');
+          if (state.cart.length === 0) {
+            showToast('YOUR BAG IS EMPTY');
+            return;
+          }
+          const orderRef = 'SNDKT-' + Math.floor(100000 + Math.random() * 900000);
+          if (conf) {
+            conf.innerHTML = `
+              <div class="text-white font-bold mb-1">ORDER RESERVED // ${orderRef}</div>
+              <div>Your SNDKT MNL BGC dispatch is confirmed. Same-day courier details have been queued for your Metro Manila address.</div>
+            `;
+            conf.classList.remove('hidden');
+          }
+          state.cart = [];
+          renderBag();
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         11. MENU, APPOINTMENT MODAL, TOAST & SCROLL
+         ---------------------------------------------------------------------- */
+      const menuOverlay = document.getElementById('menu-overlay');
+      function openMenu() {
+        if (!menuOverlay) return;
+        menuOverlay.classList.remove('hidden');
+        void menuOverlay.offsetWidth;
+        menuOverlay.classList.remove('opacity-0');
+      }
+      function closeMenu() {
+        if (!menuOverlay) return;
+        menuOverlay.classList.add('opacity-0');
+        setTimeout(() => menuOverlay.classList.add('hidden'), 300);
+      }
+
+      const openMenuBtn = document.getElementById('open-menu-btn');
+      const closeMenuBtn = document.getElementById('close-menu-btn');
+      if (openMenuBtn) openMenuBtn.addEventListener('click', openMenu);
+      if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+
+      document.querySelectorAll('.menu-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const filter = link.dataset.filter;
+          if (filter) {
+            state.activeCategory = filter;
+            updateFilterButtons();
+            renderProducts();
+          }
+          closeMenu();
+        });
+      });
+
+      const menuReplay = document.getElementById('menu-replay-intro');
+      if (menuReplay) {
+        menuReplay.addEventListener('click', () => {
+          closeMenu();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          runCinematicIntro();
+        });
+      }
+
+      const footerReplay = document.getElementById('footer-replay-intro');
+      if (footerReplay) {
+        footerReplay.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          runCinematicIntro();
+        });
+      }
+
+      const topLogoReplay = document.getElementById('top-logo-replay-btn');
+      if (topLogoReplay) {
+        topLogoReplay.addEventListener('click', (e) => {
+          e.preventDefault();
+          closeMenu();
+          closeQuickView();
+          closeBag();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          runCinematicIntro();
+          if (scState.widget && scState.ready) {
+            scState.widget.setVolume(scState.volume);
+            scState.widget.play();
+          }
+        });
+      }
+
+      const apptModal = document.getElementById('appointment-modal');
+      const openApptBtn = document.getElementById('open-appointment-btn');
+      const closeApptBtn = document.getElementById('close-appointment-btn');
+      const apptForm = document.getElementById('appointment-form');
+
+      if (openApptBtn && apptModal) {
+        openApptBtn.addEventListener('click', () => {
+          apptModal.classList.remove('hidden');
+          apptModal.classList.add('flex');
+        });
+      }
+      if (closeApptBtn && apptModal) {
+        closeApptBtn.addEventListener('click', () => {
+          apptModal.classList.add('hidden');
+          apptModal.classList.remove('flex');
+        });
+      }
+      if (apptForm && apptModal) {
+        apptForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          apptModal.classList.add('hidden');
+          apptModal.classList.remove('flex');
+          apptForm.reset();
+          showToast('BGC STYLING APPOINTMENT CONFIRMED');
+        });
+      }
+
+      const newsletterForm = document.getElementById('newsletter-form');
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          newsletterForm.reset();
+          showToast('WELCOME TO THE SNDKT MNL DISPATCH');
+        });
+      }
+
+      let toastTimer;
+      function showToast(message) {
+        const toast = document.getElementById('toast-notification');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-4');
+        }, 2500);
+      }
+
+      window.addEventListener('scroll', () => {
+        const nav = document.getElementById('main-navbar');
+        if (!nav) return;
+        if (window.scrollY > 40) {
+          nav.classList.add('bg-black/80', 'backdrop-blur-md', 'border-b', 'border-white/10');
+        } else {
+          nav.classList.remove('bg-black/80', 'backdrop-blur-md', 'border-b', 'border-white/10');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         12. BOOT SEQUENCE
+         ---------------------------------------------------------------------- */
+      try {
+        generateLiquidChromeTexture();
+        initChromeBevelRenderers();
+        initSoundCloudWidget();
+        syncSoundtrackUI();
+        renderCampaignFilmstrip();
+        renderProducts();
+        renderBag();
+        runCinematicIntro();
+
+        // Attempt immediate SoundCloud playback on first load (Marvel Intro)
+        let autoplayAttempted = false;
+        const attemptIntroSoundtrack = () => {
+          if (autoplayAttempted || scState.playing) return;
+          if (scState.widget && scState.ready) {
+            autoplayAttempted = true;
+            scState.widget.setVolume(scState.volume);
+            scState.widget.play();
+            setTimeout(() => {
+              if (!scState.playing && introSoundBtn) {
+                introSoundBtn.classList.add('ring-2', 'ring-white/80');
+              }
+            }, 650);
+          }
+        };
+
+        const introSoundBtn = document.getElementById('intro-sound-unlock-btn');
+        const unlockSoundtrackOnGesture = () => {
+          if (heroVideo) heroVideo.muted = true;
+          if (scState.widget && scState.ready && !scState.playing) {
+            scState.widget.setVolume(scState.volume);
+            scState.widget.play();
+          }
+          if (introSoundBtn) {
+            introSoundBtn.textContent = '♪ SOUND ON';
+          }
+          document.removeEventListener('pointerdown', unlockSoundtrackOnGesture);
+          document.removeEventListener('keydown', unlockSoundtrackOnGesture);
+        };
+
+        if (introSoundBtn) {
+          introSoundBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            unlockSoundtrackOnGesture();
+          });
+        }
+
+        document.addEventListener('pointerdown', unlockSoundtrackOnGesture, { once: true });
+        document.addEventListener('keydown', unlockSoundtrackOnGesture, { once: true });
+
+        setTimeout(attemptIntroSoundtrack, 350);
+        setTimeout(attemptIntroSoundtrack, 1100);
+      } catch (err) {
+        finishIntro(false);
+      }
+    })();
+  </script>
+</body>
+</html>
